@@ -12,7 +12,7 @@
   <link id="pwaIconLink" rel="icon" type="image/png" href="" />
   <link id="pwaAppleTouchIcon" rel="apple-touch-icon" href="" />
   <link id="pwaManifestLink" rel="manifest" href="data:application/manifest+json,{}" />
-  <title>مغنم V3.1 | إدارة الحلال والأغنام</title>
+  <title>مغنم V4.0 | إدارة الحلال والأغنام</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-app-compat.js"></script>
@@ -243,7 +243,7 @@
 
     <!-- قسم: الرئيسية -->
     <section id="tab-home" class="tab-section space-y-5">
-      <!-- بطاقات الإحصائيات التفاعلية (٤ مربعات مصغرة جنباً إلى جنب) -->
+      <!-- بطاقات الإحصائيات التفاعلية (4 مربعات مصغرة جنباً إلى جنب) -->
       <div class="grid grid-cols-4 gap-1.5 sm:gap-3">
         <button type="button" data-open-section="herd" class="card-soft card-interactive p-2 sm:p-3 text-center flex flex-col items-center justify-center">
           <p class="text-[10px] sm:text-xs text-gray-500 font-bold leading-tight">إجمالي الحلال</p>
@@ -258,7 +258,7 @@
         <button type="button" data-open-section="health" class="card-soft card-interactive p-2 sm:p-3 text-center flex flex-col items-center justify-center">
           <p class="text-[10px] sm:text-xs text-gray-500 font-bold leading-tight">تطعيمات قادمة</p>
           <p id="statUpcomingVaccines" class="text-lg sm:text-2xl font-extrabold text-blue-700 mt-0.5">0</p>
-          <p class="text-[9px] sm:text-[11px] text-gray-400 mt-0.5">خلال ١٤ يوماً</p>
+          <p class="text-[9px] sm:text-[11px] text-gray-400 mt-0.5">خلال 14 يوماً</p>
         </button>
         <button type="button" data-open-section="weights" class="card-soft card-interactive p-2 sm:p-3 text-center flex flex-col items-center justify-center">
           <p class="text-[10px] sm:text-xs text-gray-500 font-bold leading-tight">سجلات التسمين</p>
@@ -578,7 +578,7 @@
 
       <div class="card-soft p-3.5 sm:p-4 space-y-2">
         <div class="flex items-center justify-between">
-          <h3 class="text-xs sm:text-sm font-extrabold text-gray-900">تصنيف الأوزان (فئات ١٠ كجم)</h3>
+          <h3 class="text-xs sm:text-sm font-extrabold text-gray-900">تصنيف الأوزان (فئات 10 كجم)</h3>
           <span id="weightBracketActiveLabel" class="text-[11px] font-bold text-emerald-700">الكل</span>
         </div>
         <div id="weightBracketsBar" class="flex flex-wrap gap-1.5"></div>
@@ -632,6 +632,7 @@
           <p class="text-sm text-gray-500">حساب تكلفة الرأس على السنة المالية (تتصفر كل سنة) مع تتبع المبيعات وصافي الربح</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="btnOpenCapitalModal" class="px-4 py-2.5 rounded-xl border border-amber-200 bg-amber-50 hover:bg-amber-100 text-amber-950 text-sm font-bold">المخصص الشهري</button>
           <button type="button" id="btnOpenAddExpense" class="px-4 py-2.5 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-900 text-sm font-bold">+ إضافة مصروف</button>
           <button type="button" id="btnOpenAddSalary" class="btn-primary px-4 py-2.5 rounded-xl text-sm font-bold">+ إضافة راتب عامل</button>
         </div>
@@ -656,7 +657,7 @@
           <p id="budgetPeriodHint" class="text-[11px] text-rose-600 mt-0.5">السنة المالية الحالية</p>
         </div>
         <div class="card-soft p-3.5 sm:p-4 bg-gradient-to-br from-emerald-50 to-white border-emerald-200">
-          <p class="text-xs font-bold text-emerald-700">إجمالي المبيعات</p>
+          <p class="text-xs font-bold text-emerald-700">الإيرادات</p>
           <p id="budgetTotalSales" class="text-lg sm:text-2xl font-extrabold text-emerald-900 mt-1">0 ريال</p>
           <p id="budgetSoldCountHint" class="text-[11px] text-emerald-700 mt-0.5">0 رأس مباع</p>
         </div>
@@ -669,6 +670,25 @@
           <p class="text-xs font-bold text-amber-800">تكلفة الرأس الواحد</p>
           <p id="budgetCostPerHead" class="text-lg sm:text-2xl font-extrabold text-amber-950 mt-1">0 ريال</p>
           <p id="budgetActiveHerdHint" class="text-[11px] text-amber-700 mt-0.5">مقسوماً على 0 رأس</p>
+        </div>
+      </div>
+
+      <!-- بطاقة المخصص الشهري والمصروف والمتبقي -->
+      <div class="card-soft p-3.5 sm:p-4 bg-gradient-to-l from-emerald-50/70 via-white to-rose-50/60 border-emerald-200 grid grid-cols-2 sm:grid-cols-3 gap-3 items-center">
+        <div>
+          <p class="text-[11px] font-bold text-gray-500">المبلغ المخصص للشهر</p>
+          <p id="budgetMonthlyAllocDisplay" class="text-base sm:text-lg font-extrabold text-emerald-900 mt-0.5">غير محدد</p>
+        </div>
+        <div>
+          <p class="text-[11px] font-bold text-gray-500">المصروف لهذا الشهر</p>
+          <p id="budgetThisMonthSpendDisplay" class="text-base sm:text-lg font-extrabold text-rose-700 mt-0.5">0 ريال</p>
+        </div>
+        <div class="col-span-2 sm:col-span-1 flex items-center justify-between gap-2">
+          <div>
+            <p class="text-[11px] font-bold text-gray-500">المتبقي للشهر</p>
+            <p id="budgetThisMonthRemainingDisplay" class="text-base sm:text-lg font-extrabold text-emerald-800 mt-0.5">غير محدد</p>
+          </div>
+          <button type="button" id="btnQuickEditCapital" class="px-3.5 py-2 rounded-xl bg-white hover:bg-emerald-50 border border-emerald-200 text-xs font-extrabold text-emerald-800 shrink-0">تعديل</button>
         </div>
       </div>
 
@@ -755,13 +775,25 @@
           <div>
             <h2 class="text-lg sm:text-xl font-extrabold text-gray-900">التقويم الشهري</h2>
             <p class="text-xs text-gray-500">اضغط على أي يوم لمعرفة المصروفات والمواعيد المسجلة</p>
-            <p id="mainCalMonthTotalSpend" class="text-xs font-extrabold text-rose-700 mt-1">مصروفات هذا الشهر: 0 ريال</p>
           </div>
           <div class="flex items-center gap-1.5">
             <button type="button" id="mainCalPrev" class="w-9 h-9 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-900 font-extrabold border border-emerald-200 flex items-center justify-center">&rsaquo;</button>
             <span id="mainCalMonthLabel" class="text-xs sm:text-sm font-extrabold text-gray-900 min-w-[95px] text-center"></span>
             <button type="button" id="mainCalNext" class="w-9 h-9 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-900 font-extrabold border border-emerald-200 flex items-center justify-center">&lsaquo;</button>
           </div>
+        </div>
+
+        <!-- مربعين صغيرين: مصروف هذا الشهر والمبلغ المخصص للشهر -->
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="p-3 rounded-xl border border-rose-200 bg-rose-50/70 text-center">
+            <p class="text-[11px] font-bold text-rose-700">مصروف هذا الشهر</p>
+            <p id="mainCalMonthTotalSpend" class="text-base sm:text-lg font-extrabold text-rose-900 mt-0.5">0 ريال</p>
+          </div>
+          <button type="button" id="btnCalOpenBudgetSetup" class="p-3 rounded-xl border border-emerald-200 bg-emerald-50/70 hover:bg-emerald-100/70 text-center transition">
+            <p class="text-[11px] font-bold text-emerald-700">المبلغ المخصص للشهر</p>
+            <p id="mainCalMonthBudgetAlloc" class="text-base sm:text-lg font-extrabold text-emerald-900 mt-0.5">اضغط للتحديد</p>
+            <p id="mainCalMonthBudgetRem" class="text-[10px] font-bold text-emerald-700 mt-0.5"></p>
+          </button>
         </div>
 
         <div class="grid grid-cols-7 gap-1 sm:gap-2 text-center text-[10px] sm:text-xs font-extrabold text-gray-500">
@@ -779,7 +811,7 @@
     </section>
   </main>
 
-  <!-- شريط التنقل السفلي المريح للجوال (٦ خانات) -->
+  <!-- شريط التنقل السفلي المريح للجوال (6 خانات) -->
   <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur border-t border-gray-200 px-1 pt-1.5 safe-bottom-nav grid grid-cols-6 gap-0.5 shadow-lg">
     <button type="button" data-mob-tab="home" class="mob-nav-btn flex flex-col items-center justify-center py-1.5 px-0.5 rounded-xl text-emerald-700 bg-emerald-50 font-extrabold text-[10px] gap-0.5 transition">
       <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
@@ -929,6 +961,10 @@
             </div>
           </div>
         </div>
+        <div>
+          <label class="block text-xs font-bold text-gray-700 mb-1">قيمة الرأس / سعر الشراء (ريال)</label>
+          <input type="number" id="animalValuePrice" min="0" step="0.5" placeholder="اختياري (مثال: 1200)" class="w-full px-3 py-2.5 rounded-xl border border-gray-200 text-sm bg-white" />
+        </div>
         <div id="animalSaleBox" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3 bg-emerald-50/80 p-3 rounded-xl border border-emerald-200">
           <div>
             <label class="block text-xs font-bold text-emerald-900 mb-1">سعر البيع (ريال) *</label>
@@ -1062,6 +1098,11 @@
         </div>
 
         <div>
+          <label class="block text-xs font-bold text-gray-700 mb-1">قيمة الرأس الواحد / سعر الشراء (ريال - اختياري)</label>
+          <input type="number" id="bulkValuePrice" min="0" step="0.5" placeholder="مثال: 1200" class="w-full px-3 py-2.5 rounded-xl border border-gray-200 text-sm bg-white" />
+        </div>
+
+        <div>
           <label class="block text-xs font-bold text-gray-700 mb-1.5">لون علامة الأذن للمجموعة</label>
           <input type="hidden" id="bulkTagColor" value="amber" />
           <button type="button" id="btnPickBulkColor" data-color-target="bulkTagColor" class="w-full px-3 py-2.5 rounded-xl border border-gray-200 bg-white hover:border-emerald-400 text-sm font-bold text-gray-900 flex items-center justify-between gap-2 transition">
@@ -1091,7 +1132,7 @@
               <p class="text-[10px] text-emerald-700 mt-0.5">حرف يسبق الرقم</p>
             </div>
           </div>
-          <p id="bulkAutoPreview" class="text-xs font-bold text-emerald-800">سيتم إضافة ٥٠ رأساً (من 1 إلى 50)</p>
+          <p id="bulkAutoPreview" class="text-xs font-bold text-emerald-800">سيتم إضافة 50 رأساً (من 1 إلى 50)</p>
         </div>
 
         <div id="bulkPasteSection" class="hidden space-y-2 bg-emerald-50/60 p-3.5 rounded-xl border border-emerald-100">
@@ -1421,7 +1462,7 @@
           </div>
           <div>
             <label class="block text-xs font-bold text-gray-700 mb-1">الكمية *</label>
-            <input type="text" id="waterAmount" required placeholder="مثال: ٣٠٠٠ لتر أو وايت صغير" class="w-full px-3 py-2.5 rounded-xl border border-gray-200 text-sm" />
+            <input type="text" id="waterAmount" required placeholder="مثال: 3000 لتر أو وايت صغير" class="w-full px-3 py-2.5 rounded-xl border border-gray-200 text-sm" />
           </div>
         </div>
         <div>
@@ -1557,6 +1598,45 @@
     </div>
   </div>
 
+  <!-- نافذة تحديد رأس المال والمبلغ المخصص للشهر -->
+  <div id="modalCapitalBudget" class="modal-backdrop fixed inset-0 bg-black/45 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white rounded-t-3xl sm:rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-xl space-y-4">
+      <div class="flex items-center justify-between border-b border-gray-100 pb-3">
+        <h3 class="text-lg font-extrabold text-gray-900">تحديد المخصص الشهري</h3>
+        <button type="button" class="close-modal text-gray-400 hover:text-gray-700 text-2xl font-bold leading-none">&times;</button>
+      </div>
+      <form id="formCapitalBudget" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-bold text-gray-700 mb-1">المبلغ المخصص لمصروفات الشهر (ريال)</label>
+          <input type="number" id="inputMonthlyBudget" min="0" step="1" placeholder="مثال: 3500" class="w-full px-3 py-2.5 rounded-xl border border-gray-200 text-sm" />
+          <p class="text-[11px] text-gray-500 mt-1">يظهر في صفحة التقويم لمقارنة مصروف الشهر بالمبلغ المخصص له.</p>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" class="close-modal px-4 py-2.5 rounded-xl border border-gray-200 text-sm font-bold text-gray-600">إلغاء</button>
+          <button type="submit" class="btn-primary px-6 py-2.5 rounded-xl text-sm font-bold">حفظ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- نافذة تفاصيل الرأس والمواليد (النسب وتاريخ الميلاد) -->
+  <div id="modalAnimalDetails" class="modal-backdrop fixed inset-0 bg-black/45 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white rounded-t-3xl sm:rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl max-h-[88vh] flex flex-col space-y-3">
+      <div class="flex items-center justify-between border-b border-gray-100 pb-3 shrink-0">
+        <div class="flex items-center gap-2 min-w-0">
+          <span id="detailAnimalColorDot" class="w-4 h-4 rounded-full bg-amber-400 shrink-0"></span>
+          <h3 id="detailAnimalTitle" class="text-lg font-extrabold text-gray-900 truncate">تفاصيل الرأس</h3>
+        </div>
+        <button type="button" class="close-modal text-gray-400 hover:text-gray-700 text-2xl font-bold leading-none">&times;</button>
+      </div>
+      <div id="detailAnimalBody" class="overflow-y-auto space-y-3 flex-1 text-sm"></div>
+      <div class="flex items-center justify-end gap-2 pt-2 border-t border-gray-100 shrink-0">
+        <button type="button" id="btnDetailEditAnimal" class="px-4 py-2 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-900 text-xs font-extrabold">تعديل</button>
+        <button type="button" class="close-modal btn-primary px-5 py-2 rounded-xl text-xs font-extrabold">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
   <!-- نافذة المستشار الذكي لمغنم -->
   <div id="modalAiAdvisor" class="modal-backdrop fixed inset-0 bg-black/45 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-white rounded-t-3xl sm:rounded-2xl max-w-xl w-full p-5 sm:p-6 shadow-2xl max-h-[90vh] flex flex-col">
@@ -1657,7 +1737,7 @@
           <div>
             <div class="flex items-center gap-2">
               <h3 class="text-base font-extrabold text-gray-900">إعدادات تطبيق مغنم</h3>
-              <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">V3.1</span>
+              <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">V4.0</span>
             </div>
             <p class="text-xs text-gray-500">المزامنة السحابية بين الجوالات والذكاء الاصطناعي</p>
           </div>
@@ -1805,6 +1885,10 @@
         <div id="bulkEditSaleBox" class="hidden bg-emerald-50/80 p-3 rounded-xl border border-emerald-200">
           <label class="block text-xs font-bold text-emerald-900 mb-1">سعر البيع للرأس الواحد (ريال)</label>
           <input type="number" id="bulkEditSalePrice" min="0" step="0.5" placeholder="مثال: 1300" class="w-full px-3 py-2 rounded-xl border border-emerald-200 text-sm bg-white" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-gray-700 mb-1">تعديل قيمة الرأس / سعر الشراء (ريال - اختياري)</label>
+          <input type="number" id="bulkEditValuePrice" min="0" step="0.5" placeholder="بدون تغيير (اكتب القيمة لتعديل الكل)" class="w-full px-3 py-2.5 rounded-xl border border-gray-200 text-sm bg-white" />
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
@@ -2000,6 +2084,8 @@
       weights: [],
       salaries: [],
       expenses: [],
+      capitalAmount: 0,
+      monthlyBudget: 0,
       customFeeds: [],
       customBreeds: [],
       customMedicines: [],
@@ -2026,6 +2112,8 @@
             weights: Array.isArray(parsed.weights) ? parsed.weights : [],
             salaries: Array.isArray(parsed.salaries) ? parsed.salaries : [],
             expenses: Array.isArray(parsed.expenses) ? parsed.expenses : [],
+            capitalAmount: Number(parsed.capitalAmount || 0),
+            monthlyBudget: Number(parsed.monthlyBudget || 0),
             customFeeds: Array.isArray(parsed.customFeeds) ? parsed.customFeeds : [],
             customBreeds: Array.isArray(parsed.customBreeds) ? parsed.customBreeds : [],
             customMedicines: Array.isArray(parsed.customMedicines) ? parsed.customMedicines : [],
@@ -2122,6 +2210,8 @@
         weights: state.weights || [],
         salaries: state.salaries || [],
         expenses: state.expenses || [],
+        capitalAmount: Number(state.capitalAmount || 0),
+        monthlyBudget: Number(state.monthlyBudget || 0),
         customFeeds: state.customFeeds || [],
         customBreeds: state.customBreeds || [],
         customMedicines: state.customMedicines || [],
@@ -2149,7 +2239,7 @@
         }
       }
       if (ok) {
-        lastSyncTimeStr = new Date().toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit' });
+        lastSyncTimeStr = new Date().toLocaleTimeString('ar-SA-u-nu-latn', { hour: '2-digit', minute: '2-digit' });
         updateCloudBadgeUI('synced', 'تم حفظ ومزامنة جميع البيانات على السحابة بنجاح بين كل أجهزتك.');
       } else {
         const hint = errMsg === 'permission-denied'
@@ -2184,6 +2274,8 @@
         weights: Array.isArray(remote.weights) ? remote.weights : [],
         salaries: Array.isArray(remote.salaries) ? remote.salaries : [],
         expenses: Array.isArray(remote.expenses) ? remote.expenses : [],
+        capitalAmount: Number(remote.capitalAmount || 0),
+        monthlyBudget: Number(remote.monthlyBudget || 0),
         customFeeds: Array.isArray(remote.customFeeds) ? remote.customFeeds : [],
         customBreeds: Array.isArray(remote.customBreeds) ? remote.customBreeds : [],
         customMedicines: Array.isArray(remote.customMedicines) ? remote.customMedicines : [],
@@ -2200,7 +2292,7 @@
       saveState(true);
       renderAll();
       isApplyingCloud = false;
-      lastSyncTimeStr = new Date().toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit' });
+      lastSyncTimeStr = new Date().toLocaleTimeString('ar-SA-u-nu-latn', { hour: '2-digit', minute: '2-digit' });
       updateCloudBadgeUI('synced', 'السحابة متزامنة ومحدثة على جميع أجهزتك ✓');
       return true;
     }
@@ -2420,6 +2512,26 @@
       return String(str || '').replace(/[٠-٩]/g, d => '0123456789'['٠١٢٣٤٥٦٧٨٩'.indexOf(d)]);
     }
 
+    function getAnimalKey(a) {
+      if (!a) return '';
+      return `${a.id}::${a.tagColor || 'amber'}`;
+    }
+
+    function getColorInfo(colorKey) {
+      return TAG_COLOR_LIST.find(c => c.key === colorKey) || TAG_COLOR_LIST[0];
+    }
+
+    function getAnimalChildren(a) {
+      if (!a) return [];
+      const key = getAnimalKey(a);
+      return state.herd.filter(c => {
+        if (a.gender === 'أنثى') {
+          return c.motherKey ? c.motherKey === key : c.motherId === a.id;
+        }
+        return c.fatherKey ? c.fatherKey === key : c.fatherId === a.id;
+      });
+    }
+
     function renderHerdColorFilterAndRooms() {
       const sel = document.getElementById('herdFilterColor');
       if (sel && sel.options.length <= 1) {
@@ -2489,7 +2601,8 @@
       }
 
       grid.innerHTML = filtered.map(a => {
-        const children = state.herd.filter(c => c.motherId === a.id || c.fatherId === a.id);
+        const aKey = getAnimalKey(a);
+        const children = getAnimalChildren(a);
         const statusColor = a.status === 'تسمين' ? 'bg-purple-50 text-purple-800 border-purple-200'
           : a.status === 'مباع' ? 'bg-gray-100 text-gray-600 border-gray-200'
           : 'bg-emerald-50 text-emerald-800 border-emerald-200';
@@ -2511,15 +2624,15 @@
         };
         const tagStyle = tagThemes[a.tagColor || 'amber'] || tagThemes.amber;
 
-        const isSelected = selectedHerdIds.has(a.id);
+        const isSelected = selectedHerdIds.has(aKey);
         return `
-          <div class="ear-tag-card flex flex-col justify-between ${herdSelectMode ? 'cursor-pointer select-none' : ''} ${isSelected ? 'ring-2 ring-emerald-600 border-emerald-600' : ''}" ${herdSelectMode ? `data-toggle-herd-card="${escapeHtml(a.id)}"` : ''}>
+          <div class="ear-tag-card flex flex-col justify-between cursor-pointer ${herdSelectMode ? 'select-none' : ''} ${isSelected ? 'ring-2 ring-emerald-600 border-emerald-600' : ''}" ${herdSelectMode ? `data-toggle-herd-card="${escapeHtml(aKey)}"` : `data-view-animal-details="${escapeHtml(aKey)}"`}>
             <div>
               <div class="ear-tag-header px-2.5 sm:px-4" style="${tagStyle}">
                 <span class="ear-tag-hole"></span>
                 <div class="w-full flex items-center justify-between gap-1">
                   <span class="flex items-center gap-1.5 min-w-0">
-                    ${herdSelectMode ? `<input type="checkbox" data-herd-select-cb="${escapeHtml(a.id)}" class="w-4 h-4 accent-emerald-700 rounded cursor-pointer shrink-0" ${isSelected ? 'checked' : ''} />` : ''}
+                    ${herdSelectMode ? `<input type="checkbox" data-herd-select-cb="${escapeHtml(aKey)}" class="w-4 h-4 accent-emerald-700 rounded cursor-pointer shrink-0" ${isSelected ? 'checked' : ''} />` : ''}
                     <span class="text-sm sm:text-lg font-extrabold tracking-wide truncate">رقم ${escapeHtml(a.id)}</span>
                   </span>
                   <span class="text-[10px] sm:text-[11px] font-extrabold px-1.5 sm:px-2.5 py-0.5 rounded-full border shrink-0 ${statusColor}">${escapeHtml(a.status)}</span>
@@ -2542,18 +2655,19 @@
                     <span class="mx-0.5 text-gray-300">|</span>
                     <span class="font-bold text-gray-800">الأب:</span> ${a.fatherId ? escapeHtml(a.fatherId) : '—'}
                   </p>
-                  ${a.status === 'مباع' && a.salePrice > 0 ? `<p class="text-emerald-700 font-extrabold">سعر البيع: ${a.salePrice} ريال</p>` : ''}
-                  ${children.length > 0 ? `<p class="text-emerald-700 font-bold truncate">المواليد: ${children.map(c => c.id).join('، ')}</p>` : ''}
+                  ${a.valuePrice > 0 ? `<p class="text-amber-800 font-extrabold">القيمة: ${Number(a.valuePrice).toLocaleString('en-US')} ريال</p>` : ''}
+                  ${a.status === 'مباع' && a.salePrice > 0 ? `<p class="text-emerald-700 font-extrabold">سعر البيع: ${Number(a.salePrice).toLocaleString('en-US')} ريال</p>` : ''}
+                  ${children.length > 0 ? `<button type="button" data-view-animal-details="${escapeHtml(aKey)}" class="w-full text-right px-2 py-1 mt-1 rounded-lg bg-emerald-100/80 hover:bg-emerald-200/80 text-emerald-900 font-extrabold truncate transition">المواليد (${children.length}): ${children.map(c => c.id).join('، ')} &lsaquo;</button>` : ''}
                 </div>
                 ${a.notes ? `<p class="text-[11px] text-gray-500 line-clamp-2">${escapeHtml(a.notes)}</p>` : ''}
               </div>
             </div>
 
             <div class="flex flex-wrap items-center justify-between gap-1 px-2 sm:px-3 py-2 bg-gray-50/60 border-t border-gray-100">
-              <button type="button" data-add-offspring="${escapeHtml(a.id)}" class="px-2 py-1 rounded-lg text-[10px] sm:text-xs font-bold bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200">+ مولود</button>
+              <button type="button" data-add-offspring="${escapeHtml(aKey)}" class="px-2 py-1 rounded-lg text-[10px] sm:text-xs font-bold bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200">+ مولود</button>
               <div class="flex items-center gap-1">
-                <button type="button" data-edit-animal="${escapeHtml(a.id)}" class="px-2 sm:px-2.5 py-1 rounded-lg text-[10px] sm:text-xs font-bold bg-white hover:bg-gray-100 text-gray-700 border border-gray-200">تعديل</button>
-                <button type="button" data-delete-animal="${escapeHtml(a.id)}" class="px-2 sm:px-2.5 py-1 rounded-lg text-[10px] sm:text-xs font-bold bg-red-50 hover:bg-red-100 text-red-700 border border-red-200">حذف</button>
+                <button type="button" data-edit-animal="${escapeHtml(aKey)}" class="px-2 sm:px-2.5 py-1 rounded-lg text-[10px] sm:text-xs font-bold bg-white hover:bg-gray-100 text-gray-700 border border-gray-200">تعديل</button>
+                <button type="button" data-delete-animal="${escapeHtml(aKey)}" class="px-2 sm:px-2.5 py-1 rounded-lg text-[10px] sm:text-xs font-bold bg-red-50 hover:bg-red-100 text-red-700 border border-red-200">حذف</button>
               </div>
             </div>
           </div>
@@ -2930,8 +3044,24 @@
         cell.addEventListener('click', () => openCalendarDayModal(iso));
         grid.appendChild(cell);
       }
+      const fmtCal = (n) => Number(n || 0).toLocaleString('en-US', { maximumFractionDigits: 2 });
       const mSpendEl = document.getElementById('mainCalMonthTotalSpend');
-      if (mSpendEl) mSpendEl.textContent = `مصروفات هذا الشهر: ${monthTotalSpend} ريال`;
+      if (mSpendEl) mSpendEl.textContent = `${fmtCal(monthTotalSpend)} ريال`;
+      const mBudgetEl = document.getElementById('mainCalMonthBudgetAlloc');
+      const mRemEl = document.getElementById('mainCalMonthBudgetRem');
+      const mAlloc = parseFloat(state.monthlyBudget) || 0;
+      if (mBudgetEl && mRemEl) {
+        if (mAlloc > 0) {
+          mBudgetEl.textContent = `${fmtCal(mAlloc)} ريال`;
+          const diff = mAlloc - monthTotalSpend;
+          mRemEl.textContent = diff >= 0 ? `المتبقي: ${fmtCal(diff)} ريال` : `تجاوزت بـ ${fmtCal(Math.abs(diff))} ريال`;
+          mRemEl.className = `text-[10px] font-extrabold mt-0.5 ${diff >= 0 ? 'text-emerald-700' : 'text-rose-700'}`;
+        } else {
+          mBudgetEl.textContent = 'اضغط للتحديد';
+          mRemEl.textContent = 'من الميزانية';
+          mRemEl.className = 'text-[10px] font-bold text-emerald-700 mt-0.5';
+        }
+      }
     }
 
     let budgetPeriodMode = 'year';
@@ -2986,7 +3116,7 @@
       const denom = totalBasisCount > 0 ? totalBasisCount : state.herd.length;
       const perHead = denom > 0 ? (total / denom) : 0;
 
-      const fmt = (n) => Number(n || 0).toLocaleString('ar-SA', { maximumFractionDigits: 2 });
+      const fmt = (n) => Number(n || 0).toLocaleString('en-US', { maximumFractionDigits: 2 });
 
       const elTotal = document.getElementById('budgetTotalSpend');
       const elHint = document.getElementById('budgetPeriodHint');
@@ -3019,6 +3149,27 @@
       if (elHerdHint) elHerdHint.textContent = denom > 0 ? `إجمالي السنة ÷ ${denom} رأس` : 'أضف حلالاً لحساب تكلفة الرأس';
       if (elSalBadge) elSalBadge.textContent = `${fmt(cSalaries)} ريال`;
       if (elSalesBadge) elSalesBadge.textContent = `${fmt(totalSales)} ريال`;
+
+      const mBud = parseFloat(state.monthlyBudget) || 0;
+      const nowB = new Date();
+      const ymB = `${nowB.getFullYear()}-${String(nowB.getMonth() + 1).padStart(2, '0')}`;
+      const sumMonthBy = (arr, dateField) => (arr || []).filter(x => String(x[dateField] || '').startsWith(ymB)).reduce((a, x) => a + (parseFloat(x.cost) || 0), 0);
+      const thisMonthSpend = sumMonthBy(state.feed, 'date') + sumMonthBy(state.water, 'date') + sumMonthBy(state.health, 'date') + sumMonthBy(state.salaries || [], 'date') + sumMonthBy(state.expenses || [], 'date') + sumMonthBy(state.breeding, 'dueDate') + sumMonthBy(state.weights, 'date');
+      const elMonthAllocDisp = document.getElementById('budgetMonthlyAllocDisplay');
+      const elThisMonthDisp = document.getElementById('budgetThisMonthSpendDisplay');
+      const elThisMonthRemDisp = document.getElementById('budgetThisMonthRemainingDisplay');
+      if (elMonthAllocDisp) elMonthAllocDisp.textContent = mBud > 0 ? `${fmt(mBud)} ريال` : 'غير محدد';
+      if (elThisMonthDisp) elThisMonthDisp.textContent = `${fmt(thisMonthSpend)} ريال`;
+      if (elThisMonthRemDisp) {
+        if (mBud > 0) {
+          const rem = mBud - thisMonthSpend;
+          elThisMonthRemDisp.textContent = rem >= 0 ? `${fmt(rem)} ريال` : `-${fmt(Math.abs(rem))} ريال`;
+          elThisMonthRemDisp.className = `text-base sm:text-lg font-extrabold mt-0.5 ${rem >= 0 ? 'text-emerald-800' : 'text-rose-700'}`;
+        } else {
+          elThisMonthRemDisp.textContent = 'غير محدد';
+          elThisMonthRemDisp.className = 'text-base sm:text-lg font-extrabold text-gray-400 mt-0.5';
+        }
+      }
 
       const salesTbody = document.getElementById('salesTableBody');
       if (salesTbody) {
@@ -3177,6 +3328,22 @@
         });
         renderBudget();
       });
+    });
+
+    function openCapitalBudgetModal() {
+      document.getElementById('inputMonthlyBudget').value = state.monthlyBudget > 0 ? state.monthlyBudget : '';
+      openModal('modalCapitalBudget');
+    }
+    document.getElementById('btnOpenCapitalModal').addEventListener('click', openCapitalBudgetModal);
+    document.getElementById('btnQuickEditCapital').addEventListener('click', openCapitalBudgetModal);
+    document.getElementById('btnCalOpenBudgetSetup').addEventListener('click', openCapitalBudgetModal);
+    document.getElementById('formCapitalBudget').addEventListener('submit', (e) => {
+      e.preventDefault();
+      state.monthlyBudget = parseFloat(document.getElementById('inputMonthlyBudget').value) || 0;
+      saveState();
+      renderAll();
+      closeAllModals();
+      showToast('تم حفظ المبلغ المخصص للشهر.');
     });
 
     document.getElementById('btnHeaderBudget').addEventListener('click', () => switchTab('budget'));
@@ -3591,7 +3758,7 @@
         list.innerHTML = items.map(a => {
           const isChecked = animalPickerMultiMode && animalPickerMultiSet.has(a.id);
           return `
-          <button type="button" data-picked-id="${escapeHtml(a.id)}" class="w-full text-right px-3 py-2.5 rounded-xl border ${isChecked ? 'border-emerald-600 bg-emerald-50' : 'border-gray-200 bg-gray-50 hover:bg-emerald-50 hover:border-emerald-400'} flex items-center justify-between gap-2 transition">
+          <button type="button" data-picked-id="${escapeHtml(a.id)}" data-picked-key="${escapeHtml(getAnimalKey(a))}" class="w-full text-right px-3 py-2.5 rounded-xl border ${isChecked ? 'border-emerald-600 bg-emerald-50' : 'border-gray-200 bg-gray-50 hover:bg-emerald-50 hover:border-emerald-400'} flex items-center justify-between gap-2 transition">
             <span class="flex items-center gap-2 min-w-0">
               ${animalPickerMultiMode ? `<input type="checkbox" class="w-4 h-4 accent-emerald-700 pointer-events-none shrink-0" ${isChecked ? 'checked' : ''} />` : ''}
               <span class="w-3 h-3 rounded-full ${dotMap[a.tagColor || 'amber'] || 'bg-amber-400'} shrink-0"></span>
@@ -3612,7 +3779,9 @@
               renderAnimalPickerList();
             } else {
               if (activeAnimalPickInputId) {
-                document.getElementById(activeAnimalPickInputId).value = picked;
+                const inp = document.getElementById(activeAnimalPickInputId);
+                inp.value = picked;
+                inp.dataset.pickedKey = btn.getAttribute('data-picked-key') || '';
               }
               const m = document.getElementById('modalAnimalPicker');
               m.classList.add('hidden'); m.classList.remove('flex');
@@ -3671,6 +3840,8 @@
     function resetAnimalForm() {
       document.getElementById('formAnimal').reset();
       document.getElementById('animalEditOriginalId').value = '';
+      document.getElementById('animalMotherId').dataset.pickedKey = '';
+      document.getElementById('animalFatherId').dataset.pickedKey = '';
       document.getElementById('modalAnimalTitle').textContent = 'إضافة رأس جديد';
       setDateValue('animalBirthDate', todayISO());
       document.getElementById('animalAgeVal').value = '';
@@ -3682,6 +3853,7 @@
       syncMaghnamSelectTrigger(document.getElementById('animalType'));
       syncMaghnamSelectTrigger(document.getElementById('animalGender'));
       syncMaghnamSelectTrigger(document.getElementById('animalStatus'));
+      document.getElementById('animalValuePrice').value = '';
       document.getElementById('animalSalePrice').value = '';
       setDateValue('animalSaleDate', todayISO());
       toggleAnimalSaleBox();
@@ -3701,6 +3873,52 @@
     document.getElementById('bulkEditStatus').addEventListener('change', (e) => {
       document.getElementById('bulkEditSaleBox').classList.toggle('hidden', e.target.value !== 'مباع');
     });
+
+    function triggerAddOffspringByKey(parentKey) {
+      const parent = state.herd.find(x => getAnimalKey(x) === parentKey || x.id === parentKey);
+      if (!parent) return;
+      resetAnimalForm();
+      if (parent.gender === 'أنثى') {
+        document.getElementById('animalMotherId').value = parent.id;
+        document.getElementById('animalMotherId').dataset.pickedKey = getAnimalKey(parent);
+      } else {
+        document.getElementById('animalFatherId').value = parent.id;
+        document.getElementById('animalFatherId').dataset.pickedKey = getAnimalKey(parent);
+      }
+      document.getElementById('animalType').value = parent.type;
+      syncMaghnamSelectTrigger(document.getElementById('animalType'));
+      syncQuickChipsForSelect('animalType');
+      renderBreedChips('animalBreedGrid', 'animalBreed', parent.breed || 'حري');
+      openModal('modalAnimal');
+    }
+
+    function openEditAnimalByKey(animalKey) {
+      const a = state.herd.find(x => getAnimalKey(x) === animalKey || x.id === animalKey);
+      if (!a) return;
+      document.getElementById('animalEditOriginalId').value = getAnimalKey(a);
+      document.getElementById('modalAnimalTitle').textContent = 'تعديل بيانات الرأس رقم ' + a.id;
+      document.getElementById('animalId').value = a.id;
+      document.getElementById('animalType').value = a.type;
+      renderBreedChips('animalBreedGrid', 'animalBreed', a.breed || 'حري');
+      document.getElementById('animalGender').value = a.gender;
+      setDateValue('animalBirthDate', a.birthDate || '');
+      syncAgeInputsFromISO(a.birthDate || '', 'animalAgeVal', 'animalAgeUnit');
+      document.getElementById('animalStageSelect').value = a.ageStage || '';
+      syncMaghnamSelectTrigger(document.getElementById('animalStageSelect'));
+      updateLiveStageBadge('animalBirthDate', 'animalType', 'animalGender', 'animalStageBadge', 'animalStageSelect');
+      document.getElementById('animalStatus').value = a.status;
+      document.getElementById('animalValuePrice').value = a.valuePrice > 0 ? a.valuePrice : '';
+      document.getElementById('animalSalePrice').value = a.salePrice > 0 ? a.salePrice : '';
+      setDateValue('animalSaleDate', a.saleDate || todayISO());
+      toggleAnimalSaleBox();
+      document.getElementById('animalMotherId').value = a.motherId || '';
+      document.getElementById('animalMotherId').dataset.pickedKey = a.motherKey || '';
+      document.getElementById('animalFatherId').value = a.fatherId || '';
+      document.getElementById('animalFatherId').dataset.pickedKey = a.fatherKey || '';
+      setTagColorUI('animalTagColor', '', '', a.tagColor || 'amber');
+      document.getElementById('animalNotes').value = a.notes || '';
+      openModal('modalAnimal');
+    }
 
     document.getElementById('btnOpenAddAnimal').addEventListener('click', () => {
       resetAnimalForm();
@@ -4061,14 +4279,17 @@
 
     document.getElementById('formAnimal').addEventListener('submit', (e) => {
       e.preventDefault();
-      const origId = document.getElementById('animalEditOriginalId').value.trim();
+      const origKey = document.getElementById('animalEditOriginalId').value.trim();
       const id = document.getElementById('animalId').value.trim();
-      const exists = state.herd.some(a => a.id === id && a.id !== origId);
+      const tagColor = document.getElementById('animalTagColor').value || 'amber';
+      const exists = state.herd.some(a => a.id === id && (a.tagColor || 'amber') === tagColor && getAnimalKey(a) !== origKey);
       if (exists) {
-        showToast('هذا الرقم التعريفي مسجل مسبقاً، يرجى اختيار رقم آخر.');
+        showToast('هذا الرقم مسجل مسبقاً في نفس اللون، يمكنك استخدامه مع لون آخر.');
         return;
       }
 
+      const motherIdVal = document.getElementById('animalMotherId').value.trim();
+      const fatherIdVal = document.getElementById('animalFatherId').value.trim();
       const item = {
         id,
         type: document.getElementById('animalType').value,
@@ -4077,16 +4298,19 @@
         birthDate: document.getElementById('animalBirthDate').value,
         ageStage: document.getElementById('animalStageSelect').value || '',
         status: document.getElementById('animalStatus').value,
+        valuePrice: parseFloat(document.getElementById('animalValuePrice').value) || 0,
         salePrice: document.getElementById('animalStatus').value === 'مباع' ? (parseFloat(document.getElementById('animalSalePrice').value) || 0) : 0,
         saleDate: document.getElementById('animalStatus').value === 'مباع' ? (document.getElementById('animalSaleDate').value || todayISO()) : '',
-        motherId: document.getElementById('animalMotherId').value.trim(),
-        fatherId: document.getElementById('animalFatherId').value.trim(),
-        tagColor: document.getElementById('animalTagColor').value || 'amber',
+        motherId: motherIdVal,
+        motherKey: document.getElementById('animalMotherId').dataset.pickedKey || '',
+        fatherId: fatherIdVal,
+        fatherKey: document.getElementById('animalFatherId').dataset.pickedKey || '',
+        tagColor,
         notes: document.getElementById('animalNotes').value.trim()
       };
 
-      if (origId) {
-        const idx = state.herd.findIndex(a => a.id === origId);
+      if (origKey) {
+        const idx = state.herd.findIndex(a => getAnimalKey(a) === origKey || a.id === origKey);
         if (idx !== -1) state.herd[idx] = item;
         showToast('تم تحديث بيانات الرأس بنجاح.');
       } else {
@@ -4428,7 +4652,8 @@
         return;
       }
 
-      const existingSet = new Set(state.herd.map(a => a.id));
+      const bulkColor = document.getElementById('bulkTagColor').value || 'amber';
+      const existingSet = new Set(state.herd.filter(a => (a.tagColor || 'amber') === bulkColor).map(a => a.id));
       let added = 0;
       let skipped = 0;
       const toAdd = [];
@@ -4445,6 +4670,7 @@
             gender,
             birthDate,
             ageStage: document.getElementById('bulkStageSelect').value || '',
+            valuePrice: parseFloat(document.getElementById('bulkValuePrice').value) || 0,
             status,
             tagColor: document.getElementById('bulkTagColor').value || 'amber',
             motherId: '',
@@ -4585,53 +4811,21 @@
     });
 
     document.addEventListener('click', (e) => {
-      const offspringParentId = e.target.getAttribute('data-add-offspring');
-      if (offspringParentId) {
-        const parent = state.herd.find(x => x.id === offspringParentId);
-        if (parent) {
-          resetAnimalForm();
-          if (parent.gender === 'أنثى') document.getElementById('animalMotherId').value = parent.id;
-          else document.getElementById('animalFatherId').value = parent.id;
-          document.getElementById('animalType').value = parent.type;
-          syncMaghnamSelectTrigger(document.getElementById('animalType'));
-          syncQuickChipsForSelect('animalType');
-          renderBreedChips('animalBreedGrid', 'animalBreed', parent.breed || 'حري');
-          openModal('modalAnimal');
-        }
+      const offspringParentKey = e.target.getAttribute('data-add-offspring');
+      if (offspringParentKey) {
+        triggerAddOffspringByKey(offspringParentKey);
         return;
       }
 
-      const editId = e.target.getAttribute('data-edit-animal');
-      if (editId) {
-        const a = state.herd.find(x => x.id === editId);
-        if (a) {
-          document.getElementById('animalEditOriginalId').value = a.id;
-          document.getElementById('modalAnimalTitle').textContent = 'تعديل بيانات الرأس رقم ' + a.id;
-          document.getElementById('animalId').value = a.id;
-          document.getElementById('animalType').value = a.type;
-          renderBreedChips('animalBreedGrid', 'animalBreed', a.breed || 'حري');
-          document.getElementById('animalGender').value = a.gender;
-          setDateValue('animalBirthDate', a.birthDate || '');
-          syncAgeInputsFromISO(a.birthDate || '', 'animalAgeVal', 'animalAgeUnit');
-          document.getElementById('animalStageSelect').value = a.ageStage || '';
-          syncMaghnamSelectTrigger(document.getElementById('animalStageSelect'));
-          updateLiveStageBadge('animalBirthDate', 'animalType', 'animalGender', 'animalStageBadge', 'animalStageSelect');
-          document.getElementById('animalStatus').value = a.status;
-          document.getElementById('animalSalePrice').value = a.salePrice > 0 ? a.salePrice : '';
-          setDateValue('animalSaleDate', a.saleDate || todayISO());
-          toggleAnimalSaleBox();
-          document.getElementById('animalMotherId').value = a.motherId || '';
-          document.getElementById('animalFatherId').value = a.fatherId || '';
-          setTagColorUI('animalTagColor', '.tag-color-btn', 'data-tag-color', a.tagColor || 'amber');
-          document.getElementById('animalNotes').value = a.notes || '';
-          openModal('modalAnimal');
-        }
+      const editKey = e.target.getAttribute('data-edit-animal');
+      if (editKey) {
+        openEditAnimalByKey(editKey);
         return;
       }
 
-      const delAnimal = e.target.getAttribute('data-delete-animal');
-      if (delAnimal) {
-        state.herd = state.herd.filter(x => x.id !== delAnimal);
+      const delKey = e.target.getAttribute('data-delete-animal');
+      if (delKey) {
+        state.herd = state.herd.filter(x => getAnimalKey(x) !== delKey && x.id !== delKey);
         saveState(); renderAll(); showToast('تم حذف السجل.');
         return;
       }
@@ -4897,7 +5091,7 @@
         const matchType = !typeF || a.type === typeF;
         const matchGender = !genderF || a.gender === genderF;
         return matchQ && matchType && matchGender;
-      }).forEach(a => selectedHerdIds.add(a.id));
+      }).forEach(a => selectedHerdIds.add(getAnimalKey(a)));
       updateHerdBulkBarUI();
       renderHerd();
     });
@@ -4908,9 +5102,111 @@
       renderHerd();
     });
 
+    function openAnimalDetailsModal(animalKey) {
+      const a = state.herd.find(x => getAnimalKey(x) === animalKey || x.id === animalKey);
+      if (!a) return;
+      const cInfo = getColorInfo(a.tagColor || 'amber');
+      document.getElementById('detailAnimalColorDot').className = `w-4 h-4 rounded-full ${cInfo.dot} shrink-0`;
+      document.getElementById('detailAnimalTitle').textContent = `رقم ${a.id} (${cInfo.name})`;
+      document.getElementById('btnDetailEditAnimal').setAttribute('data-detail-edit-key', getAnimalKey(a));
+
+      const stageLbl = a.ageStage ? formatManualStageLabel(a.ageStage, a.type, a.gender) : (a.birthDate ? getLivestockAgeStage(a.birthDate, a.type, a.gender) : 'غير محدد');
+      const ageTxt = a.birthDate ? formatAgeFromISO(a.birthDate) : 'غير محدد';
+      const dateTxt = a.birthDate ? formatArabicDate(a.birthDate) : 'غير مسجل';
+
+      const motherObj = a.motherKey ? state.herd.find(x => getAnimalKey(x) === a.motherKey) : state.herd.find(x => x.id === a.motherId && x.gender === 'أنثى');
+      const fatherObj = a.fatherKey ? state.herd.find(x => getAnimalKey(x) === a.fatherKey) : state.herd.find(x => x.id === a.fatherId && x.gender === 'ذكر');
+      const children = getAnimalChildren(a);
+
+      let html = `
+        <div class="p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-1.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-extrabold text-emerald-950">${escapeHtml(a.type)} - ${escapeHtml(a.breed)}</span>
+            <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-lg bg-white border border-emerald-200 text-emerald-800">${escapeHtml(a.gender)} | ${escapeHtml(stageLbl)}</span>
+          </div>
+          <p class="text-xs text-gray-700"><span class="font-bold">تاريخ الميلاد / الشراء:</span> <span class="date-badge">${escapeHtml(dateTxt)}</span></p>
+          <p class="text-xs text-gray-700"><span class="font-bold">العمر:</span> <span class="font-extrabold text-emerald-800">${escapeHtml(ageTxt)}</span> | <span class="font-bold">الحالة:</span> ${escapeHtml(a.status)}</p>
+          ${a.valuePrice > 0 ? `<p class="text-xs font-extrabold text-amber-800">قيمة الرأس: ${Number(a.valuePrice).toLocaleString('en-US')} ريال</p>` : ''}
+          ${a.status === 'مباع' && a.salePrice > 0 ? `<p class="text-xs font-extrabold text-emerald-700">سعر البيع: ${Number(a.salePrice).toLocaleString('en-US')} ريال (${escapeHtml(formatArabicDate(a.saleDate || todayISO()))})</p>` : ''}
+          ${a.notes ? `<p class="text-xs text-gray-600 pt-1 border-t border-emerald-100">${escapeHtml(a.notes)}</p>` : ''}
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div class="p-2.5 rounded-xl bg-gray-50 border border-gray-200">
+            <p class="text-[11px] font-bold text-gray-500">الأم</p>
+            ${motherObj
+              ? `<button type="button" data-open-detail-key="${escapeHtml(getAnimalKey(motherObj))}" class="text-xs font-extrabold text-emerald-800 hover:underline mt-0.5">رقم ${escapeHtml(motherObj.id)} (${escapeHtml(getColorInfo(motherObj.tagColor).name)}) &lsaquo;</button>`
+              : `<p class="text-xs font-bold text-gray-700 mt-0.5">${a.motherId ? 'رقم ' + escapeHtml(a.motherId) : 'غير مسجلة'}</p>`}
+          </div>
+          <div class="p-2.5 rounded-xl bg-gray-50 border border-gray-200">
+            <p class="text-[11px] font-bold text-gray-500">الأب</p>
+            ${fatherObj
+              ? `<button type="button" data-open-detail-key="${escapeHtml(getAnimalKey(fatherObj))}" class="text-xs font-extrabold text-emerald-800 hover:underline mt-0.5">رقم ${escapeHtml(fatherObj.id)} (${escapeHtml(getColorInfo(fatherObj.tagColor).name)}) &lsaquo;</button>`
+              : `<p class="text-xs font-bold text-gray-700 mt-0.5">${a.fatherId ? 'رقم ' + escapeHtml(a.fatherId) : 'غير مسجل'}</p>`}
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs font-extrabold text-gray-800">المواليد المسجلون (${children.length})</h4>
+            <button type="button" data-detail-add-child="${escapeHtml(getAnimalKey(a))}" class="text-xs font-extrabold text-blue-700 hover:underline">+ إضافة مولود</button>
+          </div>
+      `;
+
+      if (children.length === 0) {
+        html += `<p class="text-xs text-gray-400 bg-gray-50 p-3 rounded-xl text-center">لا توجد مواليد مسجلة لهذا الرأس بعد.</p>`;
+      } else {
+        html += children.map(ch => {
+          const chCol = getColorInfo(ch.tagColor || 'amber');
+          const chStage = ch.ageStage ? formatManualStageLabel(ch.ageStage, ch.type, ch.gender) : (ch.birthDate ? getLivestockAgeStage(ch.birthDate, ch.type, ch.gender) : '');
+          return `
+            <button type="button" data-open-detail-key="${escapeHtml(getAnimalKey(ch))}" class="w-full text-right p-3 rounded-xl border border-emerald-200 bg-white hover:bg-emerald-50 flex items-center justify-between gap-2 transition">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="w-3.5 h-3.5 rounded-full ${chCol.dot} shrink-0"></span>
+                <div class="min-w-0">
+                  <p class="font-extrabold text-gray-900 text-xs sm:text-sm truncate">مولود رقم ${escapeHtml(ch.id)} (${escapeHtml(chCol.name)})</p>
+                  <p class="text-[11px] text-gray-500 mt-0.5">الميلاد: ${escapeHtml(formatArabicDate(ch.birthDate))} ${ch.birthDate ? '• ' + escapeHtml(formatAgeFromISO(ch.birthDate)) : ''}</p>
+                </div>
+              </div>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-lg bg-amber-50 text-amber-900 border border-amber-200 shrink-0">${escapeHtml(ch.gender)}${chStage ? ' • ' + escapeHtml(chStage) : ''}</span>
+            </button>
+          `;
+        }).join('');
+      }
+      html += `</div>`;
+
+      const body = document.getElementById('detailAnimalBody');
+      body.innerHTML = html;
+      body.querySelectorAll('[data-open-detail-key]').forEach(btn => {
+        btn.addEventListener('click', () => openAnimalDetailsModal(btn.getAttribute('data-open-detail-key')));
+      });
+      body.querySelectorAll('[data-detail-add-child]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          closeAllModals();
+          triggerAddOffspringByKey(btn.getAttribute('data-detail-add-child'));
+        });
+      });
+
+      openModal('modalAnimalDetails');
+    }
+
+    document.getElementById('btnDetailEditAnimal').addEventListener('click', (e) => {
+      const key = e.target.getAttribute('data-detail-edit-key');
+      if (key) {
+        closeAllModals();
+        openEditAnimalByKey(key);
+      }
+    });
+
     document.getElementById('herdGrid').addEventListener('click', (e) => {
-      if (!herdSelectMode) return;
-      if (e.target.closest('[data-edit-animal]') || e.target.closest('[data-delete-animal]')) return;
+      if (e.target.closest('[data-edit-animal]') || e.target.closest('[data-delete-animal]') || e.target.closest('[data-add-offspring]')) return;
+      if (!herdSelectMode) {
+        const viewEl = e.target.closest('[data-view-animal-details]');
+        if (viewEl) {
+          openAnimalDetailsModal(viewEl.getAttribute('data-view-animal-details'));
+        }
+        return;
+      }
       const card = e.target.closest('[data-toggle-herd-card]');
       if (!card) return;
       const id = card.getAttribute('data-toggle-herd-card');
@@ -4951,12 +5247,13 @@
       const newGender = document.getElementById('bulkEditGender').value;
       const newStatus = document.getElementById('bulkEditStatus').value;
       const newBirth = document.getElementById('bulkEditBirthDate').value;
+      const newValRaw = document.getElementById('bulkEditValuePrice').value.trim();
       const changeColor = document.getElementById('bulkEditChangeColor').checked;
       const newColor = document.getElementById('bulkEditTagColor').value;
 
       let updatedCount = 0;
       state.herd.forEach(a => {
-        if (!selectedHerdIds.has(a.id)) return;
+        if (!selectedHerdIds.has(getAnimalKey(a))) return;
         if (newType) a.type = newType;
         if (newBreed) a.breed = newBreed;
         if (newGender) a.gender = newGender;
@@ -4969,6 +5266,7 @@
           }
         }
         if (newBirth) a.birthDate = newBirth;
+        if (newValRaw !== '') a.valuePrice = parseFloat(newValRaw) || 0;
         if (changeColor && newColor) a.tagColor = newColor;
         updatedCount++;
       });
@@ -4997,7 +5295,7 @@
 
     document.getElementById('btnConfirmBulkDelete').addEventListener('click', () => {
       const count = selectedHerdIds.size;
-      state.herd = state.herd.filter(a => !selectedHerdIds.has(a.id));
+      state.herd = state.herd.filter(a => !selectedHerdIds.has(getAnimalKey(a)));
       herdSelectMode = false;
       selectedHerdIds.clear();
       saveState();
@@ -5146,6 +5444,8 @@
               weights: parsed.weights || [],
               salaries: Array.isArray(parsed.salaries) ? parsed.salaries : [],
             expenses: Array.isArray(parsed.expenses) ? parsed.expenses : [],
+            capitalAmount: Number(parsed.capitalAmount || 0),
+            monthlyBudget: Number(parsed.monthlyBudget || 0),
               customFeeds: Array.isArray(parsed.customFeeds) ? parsed.customFeeds : [],
               customBreeds: Array.isArray(parsed.customBreeds) ? parsed.customBreeds : [],
               customMedicines: Array.isArray(parsed.customMedicines) ? parsed.customMedicines : [],
