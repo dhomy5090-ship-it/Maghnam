@@ -12,7 +12,7 @@
   <link id="pwaIconLink" rel="icon" type="image/png" href="" />
   <link id="pwaAppleTouchIcon" rel="apple-touch-icon" href="" />
   <link id="pwaManifestLink" rel="manifest" href="data:application/manifest+json,{}" />
-  <title>مغنم V4.0 | إدارة الحلال والأغنام</title>
+  <title>مغنم V4.1 | إدارة الحلال والأغنام</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-app-compat.js"></script>
@@ -1637,6 +1637,31 @@
     </div>
   </div>
 
+  <!-- نافذة ما تم تحديثه وتحسينه (تظهر مرة واحدة لكل إصدار) -->
+  <div id="modalWhatsNew" class="modal-backdrop fixed inset-0 bg-black/50 z-[70] hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-emerald-100 max-h-[85vh] flex flex-col space-y-4">
+      <div class="flex items-center justify-between border-b border-gray-100 pb-3 shrink-0">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-2xl bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h3 class="text-base sm:text-lg font-extrabold text-gray-900">تم تحديث التطبيق</h3>
+              <span id="whatsNewVersionBadge" class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-700 text-white">V4.1</span>
+            </div>
+            <p class="text-xs text-gray-500">أبرز التحديثات والتحسينات الجديدة</p>
+          </div>
+        </div>
+        <button type="button" id="btnCloseWhatsNewX" class="text-gray-400 hover:text-gray-700 text-2xl font-bold leading-none">&times;</button>
+      </div>
+      <div id="whatsNewListBody" class="overflow-y-auto space-y-2 text-xs sm:text-sm text-gray-700 flex-1 pr-0.5"></div>
+      <div class="flex justify-end pt-1 shrink-0">
+        <button type="button" id="btnAckWhatsNew" class="w-full btn-primary py-2.5 px-5 rounded-xl text-sm font-extrabold">حسناً، فهمت</button>
+      </div>
+    </div>
+  </div>
+
   <!-- نافذة المستشار الذكي لمغنم -->
   <div id="modalAiAdvisor" class="modal-backdrop fixed inset-0 bg-black/45 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-white rounded-t-3xl sm:rounded-2xl max-w-xl w-full p-5 sm:p-6 shadow-2xl max-h-[90vh] flex flex-col">
@@ -1737,7 +1762,7 @@
           <div>
             <div class="flex items-center gap-2">
               <h3 class="text-base font-extrabold text-gray-900">إعدادات تطبيق مغنم</h3>
-              <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">V4.0</span>
+              <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">V4.1</span>
             </div>
             <p class="text-xs text-gray-500">المزامنة السحابية بين الجوالات والذكاء الاصطناعي</p>
           </div>
@@ -1807,6 +1832,15 @@
             <span>مسح الكل</span>
           </button>
         </div>
+      </div>
+
+      <!-- قسم التحديثات والتحسينات -->
+      <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 flex items-center justify-between gap-3">
+        <div>
+          <h4 class="text-sm font-extrabold text-amber-950">التحديثات والتحسينات (V4.1)</h4>
+          <p class="text-xs text-amber-800 mt-0.5">استعرض ما تم تحديثه وإضافته في آخر إصدار</p>
+        </div>
+        <button type="button" id="btnOpenWhatsNewFromSettings" class="px-3.5 py-2 rounded-xl bg-white hover:bg-amber-100 text-amber-950 border border-amber-300 text-xs font-extrabold shrink-0 transition">عرض التحديثات</button>
       </div>
 
       <div class="flex justify-end pt-1">
@@ -6197,10 +6231,68 @@ ${buildMaghnamAiContext()}`;
       }
     });
 
+    const APP_VERSION = 'V4.1';
+    const SEEN_VERSION_KEY = 'maghnam_seen_version_v1';
+    const WHATS_NEW_ITEMS = [
+      'إضافة نافذة التحديثات والتحسينات عند فتح التطبيق لأول مرة بعد كل تحديث، مع قسم خاص لها في الإعدادات.',
+      'حساب المتبقي للشهر تلقائياً في صفحة الميزانية والمصروفات بخصم مصروف الشهر من المبلغ المخصص.',
+      'توحيد جميع الأرقام في التطبيق بالأرقام الإنجليزية (0-9).',
+      'السماح بتكرار أرقام الحلال عند اختلاف لون علامة الأذن، مع عرض تفاصيل المواليد والأبوين عند الضغط على البطاقة.',
+      'إضافة خيار تعديل قيمة الرأس فردياً أو جماعياً، مع سجل المصروفات العامة ورواتب العمال والإيرادات في الميزانية.'
+    ];
+
+    function renderWhatsNewModal() {
+      const badge = document.getElementById('whatsNewVersionBadge');
+      const body = document.getElementById('whatsNewListBody');
+      if (badge) badge.textContent = APP_VERSION;
+      if (body) {
+        body.innerHTML = WHATS_NEW_ITEMS.map((item, idx) => `
+          <div class="p-3 rounded-xl bg-emerald-50/60 border border-emerald-100 flex items-start gap-2.5">
+            <span class="w-5 h-5 rounded-full bg-emerald-700 text-white text-[11px] font-extrabold flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+            <p class="leading-relaxed font-medium text-gray-800">${escapeHtml(item)}</p>
+          </div>
+        `).join('');
+      }
+    }
+
+    function openWhatsNewModal() {
+      renderWhatsNewModal();
+      openModal('modalWhatsNew');
+    }
+
+    function dismissWhatsNewModal() {
+      try { localStorage.setItem(SEEN_VERSION_KEY, APP_VERSION); } catch (e) {}
+      const m = document.getElementById('modalWhatsNew');
+      if (m) {
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+      }
+    }
+
+    document.getElementById('btnAckWhatsNew').addEventListener('click', dismissWhatsNewModal);
+    document.getElementById('btnCloseWhatsNewX').addEventListener('click', dismissWhatsNewModal);
+    document.getElementById('modalWhatsNew').addEventListener('click', (e) => {
+      if (e.target.id === 'modalWhatsNew') dismissWhatsNewModal();
+    });
+    document.getElementById('btnOpenWhatsNewFromSettings').addEventListener('click', () => {
+      closeAllModals();
+      openWhatsNewModal();
+    });
+
+    function checkShowWhatsNewOnce() {
+      try {
+        const seen = localStorage.getItem(SEEN_VERSION_KEY);
+        if (seen !== APP_VERSION) {
+          openWhatsNewModal();
+        }
+      } catch (e) {}
+    }
+
     initDynamicPwa();
     initFirebaseCloudSync();
     refreshAllDateTriggers();
     renderAll();
+    checkShowWhatsNewOnce();
   </script>
 </body>
 </html>
