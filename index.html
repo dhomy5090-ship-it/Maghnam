@@ -12,7 +12,7 @@
   <link id="pwaIconLink" rel="icon" type="image/png" href="" />
   <link id="pwaAppleTouchIcon" rel="apple-touch-icon" href="" />
   <link id="pwaManifestLink" rel="manifest" href="data:application/manifest+json,{}" />
-  <title>مغنم V4.2 | إدارة الحلال والأغنام</title>
+  <title>مغنم V4.4 | إدارة الحلال والأغنام</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-app-compat.js"></script>
@@ -165,6 +165,31 @@
     @media (max-width: 768px) {
       input, select, textarea {
         font-size: 16px !important;
+      }
+    }
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        padding: 0 !important;
+      }
+      header, nav, #btnOpenAiAdvisor, #toastBox, .no-print {
+        display: none !important;
+      }
+      main {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .tab-section:not(#tab-reports) {
+        display: none !important;
+      }
+      #tab-reports {
+        display: block !important;
+      }
+      #printableReportArea {
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
       }
     }
   </style>
@@ -635,6 +660,10 @@
           <button type="button" id="btnOpenCapitalModal" class="px-4 py-2.5 rounded-xl border border-amber-200 bg-amber-50 hover:bg-amber-100 text-amber-950 text-sm font-bold">المخصص الشهري</button>
           <button type="button" id="btnOpenAddExpense" class="px-4 py-2.5 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-900 text-sm font-bold">+ إضافة مصروف</button>
           <button type="button" id="btnOpenAddSalary" class="btn-primary px-4 py-2.5 rounded-xl text-sm font-bold">+ إضافة راتب عامل</button>
+          <button type="button" id="btnOpenBudgetReports" class="px-4 py-2.5 rounded-xl border border-emerald-700 bg-emerald-50 hover:bg-emerald-100 text-emerald-950 text-sm font-extrabold flex items-center gap-1.5">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            <span>الملخص والتقارير</span>
+          </button>
         </div>
       </div>
 
@@ -809,6 +838,44 @@
           <tbody id="budgetLogsFullTableBody" class="divide-y divide-gray-100"></tbody>
         </table>
       </div>
+    </section>
+
+    <!-- صفحة: الملخص والتقارير المالية -->
+    <section id="tab-reports" class="tab-section hidden space-y-4">
+      <div class="no-print flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <button type="button" id="btnBackToBudgetFromReports" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-gray-200 text-sm font-bold text-gray-700 hover:bg-gray-50 shadow-sm">
+            <svg class="w-4 h-4 text-emerald-700" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            <span>العودة للميزانية</span>
+          </button>
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-gray-900">الملخص والتقارير المالية</h2>
+            <p class="text-xs text-gray-500">معاينة الوضع المالي، حفظ التقرير، أو طباعته مباشرة</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="btnSaveReportHtml" class="px-4 py-2 rounded-xl border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-950 text-xs sm:text-sm font-extrabold flex items-center gap-1.5">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+            <span>حفظ التقرير</span>
+          </button>
+          <button type="button" id="btnPrintReport" class="btn-primary px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold flex items-center gap-1.5">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+            <span>طباعة التقرير</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="no-print card-soft p-2.5 flex flex-wrap items-center justify-between gap-2">
+        <div class="inline-flex items-center gap-1.5">
+          <button type="button" data-report-period="month" class="report-period-btn px-3 py-1.5 rounded-xl text-gray-600 hover:bg-gray-100 text-xs font-bold transition">هذا الشهر</button>
+          <button type="button" data-report-period="year" class="report-period-btn px-3 py-1.5 rounded-xl bg-emerald-700 text-white text-xs font-extrabold transition">السنة المالية</button>
+          <button type="button" data-report-period="all" class="report-period-btn px-3 py-1.5 rounded-xl text-gray-600 hover:bg-gray-100 text-xs font-bold transition">الإجمالي الكلي</button>
+        </div>
+        <span class="text-xs font-bold text-emerald-800 px-2">معاينة التقرير الجاهز للطباعة</span>
+      </div>
+
+      <!-- معاينة التقرير القابل للطباعة والحفظ -->
+      <div id="printableReportArea" class="card-soft p-5 sm:p-7 space-y-5 bg-white"></div>
     </section>
 
     <!-- قسم: التقويم الشهري للأحداث والمواعيد -->
@@ -1731,7 +1798,7 @@
           <div>
             <div class="flex items-center gap-2">
               <h3 class="text-base sm:text-lg font-extrabold text-gray-900">تم تحديث التطبيق</h3>
-              <span id="whatsNewVersionBadge" class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-700 text-white">V4.2</span>
+              <span id="whatsNewVersionBadge" class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-700 text-white">V4.4</span>
             </div>
             <p class="text-xs text-gray-500">أبرز التحديثات والتحسينات الجديدة</p>
           </div>
@@ -1920,7 +1987,7 @@
       <!-- قسم التحديثات والتحسينات -->
       <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 flex items-center justify-between gap-3">
         <div>
-          <h4 class="text-sm font-extrabold text-amber-950">التحديثات والتحسينات (V4.2)</h4>
+          <h4 class="text-sm font-extrabold text-amber-950">التحديثات والتحسينات (V4.4)</h4>
           <p class="text-xs text-amber-800 mt-0.5">استعرض ما تم تحديثه وإضافته في آخر إصدار</p>
         </div>
         <button type="button" id="btnOpenWhatsNewFromSettings" class="px-3.5 py-2 rounded-xl bg-white hover:bg-amber-100 text-amber-950 border border-amber-300 text-xs font-extrabold shrink-0 transition">عرض التحديثات</button>
@@ -2556,6 +2623,9 @@
       }
       if (tabName === 'budget-logs') {
         renderBudgetLogsPage();
+      }
+      if (tabName === 'reports') {
+        renderReportPreview();
       }
     }
 
@@ -3562,6 +3632,195 @@
       switchTab('budget-logs');
     });
     document.getElementById('btnBackToBudgetFromLogs').addEventListener('click', () => switchTab('budget'));
+
+    let reportPeriodMode = 'year';
+
+    function buildReportHtmlContent() {
+      const fmtR = (n) => Number(n || 0).toLocaleString('en-US', { maximumFractionDigits: 2 });
+      const now = new Date();
+      const curYM = getCurrentMonthYM();
+      const curYear = budgetFiscalYear || String(now.getFullYear());
+      const inRep = (dStr) => {
+        const str = String(dStr || '');
+        if (reportPeriodMode === 'month') return str.startsWith(curYM);
+        if (reportPeriodMode === 'year') return str.startsWith(curYear);
+        return true;
+      };
+      const periodTitle = reportPeriodMode === 'month'
+        ? `شهر ${AR_MONTHS[now.getMonth()]} ${now.getFullYear()}`
+        : reportPeriodMode === 'year'
+          ? `السنة المالية ${curYear}`
+          : 'الإجمالي الكلي لجميع الفترات';
+
+      const sumR = (arr, f) => (arr || []).filter(x => inRep(x[f])).reduce((a, x) => a + (parseFloat(x.cost) || 0), 0);
+      const rFeed = sumR(state.feed, 'date');
+      const rHealth = sumR(state.health, 'date');
+      const rWater = sumR(state.water, 'date');
+      const rSalaries = sumR(state.salaries || [], 'date');
+      const rExpenses = sumR(state.expenses || [], 'date');
+      const rBreeding = sumR(state.breeding, 'dueDate');
+      const rWeights = sumR(state.weights, 'date');
+      const totalSpend = rFeed + rHealth + rWater + rSalaries + rExpenses + rBreeding + rWeights;
+
+      const soldList = state.herd.filter(a => a.status === 'مباع' && (parseFloat(a.salePrice) || 0) > 0 && inRep(a.saleDate || a.birthDate || todayISO()));
+      const totalRev = soldList.reduce((acc, a) => acc + (parseFloat(a.salePrice) || 0), 0);
+      const netProfit = totalRev - totalSpend;
+
+      const activeHerd = state.herd.filter(a => a.status !== 'مباع').length;
+      const denom = (activeHerd + soldList.length) > 0 ? (activeHerd + soldList.length) : state.herd.length;
+      const costPerHead = denom > 0 ? (totalSpend / denom) : 0;
+
+      const mAlloc = getEffectiveMonthlyBudget();
+      const mSpend = getThisMonthSpendTotal();
+      const mRem = mAlloc - mSpend;
+
+      const sheepCount = state.herd.filter(a => a.type === 'ضأن').length;
+      const goatCount = state.herd.filter(a => a.type === 'ماعز').length;
+      const pregnantCount = state.breeding.filter(b => b.status === 'حامل').length;
+
+      const rows = [
+        { name: 'التغذية والأعلاف', val: rFeed },
+        { name: 'الأدوية والصحة والتطعيمات', val: rHealth },
+        { name: 'إدارة المياه', val: rWater },
+        { name: 'رواتب العمال', val: rSalaries },
+        { name: 'المصروفات العامة', val: rExpenses },
+        { name: 'الحمل والولادة', val: rBreeding },
+        { name: 'التسمين والأوزان', val: rWeights }
+      ];
+
+      return `
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b-2 border-emerald-700">
+          <div>
+            <h2 class="text-xl font-extrabold text-emerald-950">تطبيق مغنم — التقرير المالي وإدارة الحلال</h2>
+            <p class="text-xs text-gray-500 mt-0.5">الفترة: <strong class="text-gray-800">${escapeHtml(periodTitle)}</strong></p>
+          </div>
+          <div class="text-left text-xs text-gray-500">
+            <p>تاريخ التقرير: <strong class="text-gray-800">${escapeHtml(formatArabicDate(todayISO()))}</strong></p>
+            <p>الإصدار: <strong>${APP_VERSION}</strong></p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="p-3 rounded-xl bg-rose-50 border border-rose-200">
+            <p class="text-[11px] font-bold text-rose-700">إجمالي المصروفات</p>
+            <p class="text-lg font-extrabold text-rose-900 mt-0.5">${fmtR(totalSpend)} ريال</p>
+          </div>
+          <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+            <p class="text-[11px] font-bold text-emerald-700">الإيرادات (المبيعات)</p>
+            <p class="text-lg font-extrabold text-emerald-900 mt-0.5">${fmtR(totalRev)} ريال</p>
+          </div>
+          <div class="p-3 rounded-xl ${netProfit >= 0 ? 'bg-teal-50 border-teal-200' : 'bg-rose-50 border-rose-200'} border">
+            <p class="text-[11px] font-bold text-gray-700">صافي الربح / الفرق</p>
+            <p class="text-lg font-extrabold ${netProfit >= 0 ? 'text-emerald-800' : 'text-rose-700'} mt-0.5">${netProfit > 0 ? '+' : ''}${fmtR(netProfit)} ريال</p>
+          </div>
+          <div class="p-3 rounded-xl bg-amber-50 border border-amber-200">
+            <p class="text-[11px] font-bold text-amber-800">تكلفة الرأس الواحد</p>
+            <p class="text-lg font-extrabold text-amber-950 mt-0.5">${fmtR(costPerHead)} ريال</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="p-3.5 rounded-xl bg-gray-50 border border-gray-200 space-y-1 text-xs">
+            <h4 class="font-extrabold text-gray-900 text-sm mb-1.5">المخصص الشهري الحالي</h4>
+            <p>المبلغ المخصص للشهر: <strong class="text-emerald-800">${mAlloc > 0 ? fmtR(mAlloc) + ' ريال' : 'غير محدد'}</strong></p>
+            <p>المصروف لهذا الشهر: <strong class="text-rose-700">${fmtR(mSpend)} ريال</strong></p>
+            <p>المتبقي للشهر: <strong class="${mRem >= 0 ? 'text-emerald-800' : 'text-rose-700'}">${mAlloc > 0 ? fmtR(mRem) + ' ريال' : 'غير محدد'}</strong></p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-gray-50 border border-gray-200 space-y-1 text-xs">
+            <h4 class="font-extrabold text-gray-900 text-sm mb-1.5">ملخص القطيع</h4>
+            <p>إجمالي الحلال المسجل: <strong class="text-emerald-900">${state.herd.length} رأس</strong> (موجود: ${activeHerd} | مباع: ${soldList.length})</p>
+            <p>التوزيع: <strong>ضأن ${sheepCount}</strong> | <strong>ماعز ${goatCount}</strong></p>
+            <p>حالات الحمل الحالية: <strong class="text-amber-700">${pregnantCount}</strong></p>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="text-sm font-extrabold text-gray-900 mb-2">تفصيل المصروفات حسب البند</h4>
+          <table class="w-full text-xs sm:text-sm text-right border border-gray-200 rounded-xl overflow-hidden">
+            <thead class="bg-emerald-900 text-white">
+              <tr>
+                <th class="px-3 py-2.5 font-bold">البند</th>
+                <th class="px-3 py-2.5 font-bold">المبلغ (ريال)</th>
+                <th class="px-3 py-2.5 font-bold">النسبة</th>
+                <th class="px-3 py-2.5 font-bold">حصة الرأس الواحد</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-200">
+              ${rows.map(r => {
+                const pct = totalSpend > 0 ? Math.round((r.val / totalSpend) * 100) : 0;
+                const share = denom > 0 ? (r.val / denom) : 0;
+                return `
+                  <tr>
+                    <td class="px-3 py-2 font-bold text-gray-800">${r.name}</td>
+                    <td class="px-3 py-2 font-extrabold text-rose-700">${fmtR(r.val)} ريال</td>
+                    <td class="px-3 py-2 text-gray-600">${pct}%</td>
+                    <td class="px-3 py-2 text-gray-700">${fmtR(share)} ريال</td>
+                  </tr>
+                `;
+              }).join('')}
+              <tr class="bg-gray-50 font-extrabold">
+                <td class="px-3 py-2.5 text-gray-900">الإجمالي الكلي</td>
+                <td class="px-3 py-2.5 text-rose-800">${fmtR(totalSpend)} ريال</td>
+                <td class="px-3 py-2.5">100%</td>
+                <td class="px-3 py-2.5 text-emerald-900">${fmtR(costPerHead)} ريال</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function renderReportPreview() {
+      const area = document.getElementById('printableReportArea');
+      if (area) area.innerHTML = buildReportHtmlContent();
+    }
+
+    document.getElementById('btnOpenBudgetReports').addEventListener('click', () => {
+      renderReportPreview();
+      switchTab('reports');
+    });
+    document.getElementById('btnBackToBudgetFromReports').addEventListener('click', () => switchTab('budget'));
+    document.querySelectorAll('.report-period-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        reportPeriodMode = btn.getAttribute('data-report-period') || 'year';
+        document.querySelectorAll('.report-period-btn').forEach(b => {
+          const active = b.getAttribute('data-report-period') === reportPeriodMode;
+          b.className = active
+            ? 'report-period-btn px-3 py-1.5 rounded-xl bg-emerald-700 text-white text-xs font-extrabold transition'
+            : 'report-period-btn px-3 py-1.5 rounded-xl text-gray-600 hover:bg-gray-100 text-xs font-bold transition';
+        });
+        renderReportPreview();
+      });
+    });
+
+    document.getElementById('btnPrintReport').addEventListener('click', () => {
+      renderReportPreview();
+      window.print();
+    });
+
+    document.getElementById('btnSaveReportHtml').addEventListener('click', () => {
+      const inner = buildReportHtmlContent();
+      const docHtml = `<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>تقرير مغنم المالي - ${todayISO()}</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"><\/script>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+<style>*{font-family:'Tajawal',sans-serif;box-sizing:border-box;}body{background:#F8FAFC;padding:24px;}</style>
+</head>
+<body class="max-w-4xl mx-auto bg-white rounded-2xl shadow p-6 space-y-5">${inner}</body>
+</html>`;
+      const blob = new Blob([docHtml], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `تقرير-مغنم-المالي-${todayISO()}.html`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('تم حفظ ملف التقرير على جهازك.');
+    });
 
     document.getElementById('formCapitalBudget').addEventListener('submit', (e) => {
       e.preventDefault();
@@ -6453,13 +6712,12 @@ ${buildMaghnamAiContext()}`;
       }
     });
 
-    const APP_VERSION = 'V4.2';
+    const APP_VERSION = 'V4.4';
     const SEEN_VERSION_KEY = 'maghnam_seen_version_v1';
     const WHATS_NEW_ITEMS = [
-      'تطوير خانة المخصص للمصروف الشهري: إمكانية إضافة مبالغ متكررة مع كتابة ملاحظة وتاريخ لكل دفعة.',
-      'إضافة سجل مختصر للمخصص الشهري داخل النافذة مع زر لفتح صفحة كاملة تعرض السجل بالكامل والمبالغ والملاحظات.',
-      'ربط المبلغ المخصص للشهر والمصروف الشهري والمتبقي تلقائياً بين الميزانية والتقويم.',
-      'عرض نافذة التحديثات والتحسينات تلقائياً مرة واحدة لكل إصدار جديد مع إمكانية مراجعتها من الإعدادات.'
+      'إضافة صفحة «الملخص والتقارير» بجانب إضافة راتب العامل في الميزانية لعرض الوضع المالي وتفصيل البنود.',
+      'دعم معاينة التقرير المالي، وحفظه كملف على الجهاز، وطباعته مباشرة بتنسيق نظيف.',
+      'تطوير خانة المخصص للمصروف الشهري مع إضافة الملاحظات وسجل المبالغ الكامل.'
     ];
 
     function renderWhatsNewModal() {
