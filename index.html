@@ -12,7 +12,7 @@
   <link id="pwaIconLink" rel="icon" type="image/png" href="" />
   <link id="pwaAppleTouchIcon" rel="apple-touch-icon" href="" />
   <link id="pwaManifestLink" rel="manifest" href="data:application/manifest+json,{}" />
-  <title>مغنم V4.1 | إدارة الحلال والأغنام</title>
+  <title>مغنم V4.2 | إدارة الحلال والأغنام</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-app-compat.js"></script>
@@ -675,10 +675,10 @@
 
       <!-- بطاقة المخصص الشهري والمصروف والمتبقي -->
       <div class="card-soft p-3.5 sm:p-4 bg-gradient-to-l from-emerald-50/70 via-white to-rose-50/60 border-emerald-200 grid grid-cols-2 sm:grid-cols-3 gap-3 items-center">
-        <div>
+        <button type="button" id="btnCardMonthlyAlloc" class="text-right hover:opacity-80 transition">
           <p class="text-[11px] font-bold text-gray-500">المبلغ المخصص للشهر</p>
           <p id="budgetMonthlyAllocDisplay" class="text-base sm:text-lg font-extrabold text-emerald-900 mt-0.5">غير محدد</p>
-        </div>
+        </button>
         <div>
           <p class="text-[11px] font-bold text-gray-500">المصروف لهذا الشهر</p>
           <p id="budgetThisMonthSpendDisplay" class="text-base sm:text-lg font-extrabold text-rose-700 mt-0.5">0 ريال</p>
@@ -688,7 +688,10 @@
             <p class="text-[11px] font-bold text-gray-500">المتبقي للشهر</p>
             <p id="budgetThisMonthRemainingDisplay" class="text-base sm:text-lg font-extrabold text-emerald-800 mt-0.5">غير محدد</p>
           </div>
-          <button type="button" id="btnQuickEditCapital" class="px-3.5 py-2 rounded-xl bg-white hover:bg-emerald-50 border border-emerald-200 text-xs font-extrabold text-emerald-800 shrink-0">تعديل</button>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" id="btnOpenBudgetLogsPage" class="px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-xs font-extrabold text-amber-900">السجل</button>
+            <button type="button" id="btnQuickEditCapital" class="px-3 py-2 rounded-xl bg-white hover:bg-emerald-50 border border-emerald-200 text-xs font-extrabold text-emerald-800">+ إضافة</button>
+          </div>
         </div>
       </div>
 
@@ -758,6 +761,52 @@
             </tr>
           </thead>
           <tbody id="expensesTableBody" class="divide-y divide-gray-100"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- صفحة: السجل الكامل للمبلغ المخصص للشهر -->
+    <section id="tab-budget-logs" class="tab-section hidden space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <button type="button" id="btnBackToBudgetFromLogs" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-gray-200 text-sm font-bold text-gray-700 hover:bg-gray-50 shadow-sm">
+            <svg class="w-4 h-4 text-emerald-700" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            <span>العودة للميزانية</span>
+          </button>
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-gray-900">سجل المبالغ المخصصة للشهر</h2>
+            <p class="text-xs text-gray-500">جميع المبالغ المضافة والملاحظات الخاصة بالمخصص الشهري</p>
+          </div>
+        </div>
+        <button type="button" id="btnLogsPageAddAmount" class="btn-primary px-4 py-2.5 rounded-xl text-sm font-bold">+ إضافة مبلغ</button>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2.5">
+        <div class="card-soft p-3 text-center bg-emerald-50/70 border-emerald-200">
+          <p class="text-[11px] font-bold text-emerald-700">المخصص لهذا الشهر</p>
+          <p id="logsPageAllocTotal" class="text-base sm:text-xl font-extrabold text-emerald-950 mt-0.5">0 ريال</p>
+        </div>
+        <div class="card-soft p-3 text-center bg-rose-50/70 border-rose-200">
+          <p class="text-[11px] font-bold text-rose-700">المصروف للشهر</p>
+          <p id="logsPageMonthSpend" class="text-base sm:text-xl font-extrabold text-rose-800 mt-0.5">0 ريال</p>
+        </div>
+        <div class="card-soft p-3 text-center bg-amber-50/70 border-amber-200">
+          <p class="text-[11px] font-bold text-amber-800">المتبقي للشهر</p>
+          <p id="logsPageMonthRem" class="text-base sm:text-xl font-extrabold text-amber-950 mt-0.5">0 ريال</p>
+        </div>
+      </div>
+
+      <div class="card-soft overflow-x-auto">
+        <table class="w-full text-sm text-right">
+          <thead class="bg-gray-50 text-gray-600 border-b border-gray-200">
+            <tr>
+              <th class="px-4 py-3 font-bold">التاريخ</th>
+              <th class="px-4 py-3 font-bold">المبلغ المضاف</th>
+              <th class="px-4 py-3 font-bold">الملاحظة</th>
+              <th class="px-4 py-3 font-bold text-center">إجراء</th>
+            </tr>
+          </thead>
+          <tbody id="budgetLogsFullTableBody" class="divide-y divide-gray-100"></tbody>
         </table>
       </div>
     </section>
@@ -1598,24 +1647,58 @@
     </div>
   </div>
 
-  <!-- نافذة تحديد رأس المال والمبلغ المخصص للشهر -->
+  <!-- نافذة المخصص الشهري (إضافة مبلغ + ملاحظة + سجل مختصر) -->
   <div id="modalCapitalBudget" class="modal-backdrop fixed inset-0 bg-black/45 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="bg-white rounded-t-3xl sm:rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-xl space-y-4">
-      <div class="flex items-center justify-between border-b border-gray-100 pb-3">
-        <h3 class="text-lg font-extrabold text-gray-900">تحديد المخصص الشهري</h3>
+    <div class="bg-white rounded-t-3xl sm:rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-xl max-h-[90vh] flex flex-col space-y-4">
+      <div class="flex items-center justify-between border-b border-gray-100 pb-3 shrink-0">
+        <div>
+          <h3 class="text-lg font-extrabold text-gray-900">المخصص للمصروف الشهري</h3>
+          <p class="text-xs text-gray-500">أضف مبلغاً للمخصص الشهري مع ملاحظة وتابع السجل</p>
+        </div>
         <button type="button" class="close-modal text-gray-400 hover:text-gray-700 text-2xl font-bold leading-none">&times;</button>
       </div>
-      <form id="formCapitalBudget" class="space-y-3.5">
+
+      <div class="grid grid-cols-3 gap-2 text-center shrink-0">
+        <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200">
+          <p class="text-[10px] font-bold text-emerald-700">المخصص</p>
+          <p id="modalBudAllocVal" class="text-xs sm:text-sm font-extrabold text-emerald-950 mt-0.5">0 ريال</p>
+        </div>
+        <div class="p-2.5 rounded-xl bg-rose-50 border border-rose-200">
+          <p class="text-[10px] font-bold text-rose-700">المصروف</p>
+          <p id="modalBudSpendVal" class="text-xs sm:text-sm font-extrabold text-rose-800 mt-0.5">0 ريال</p>
+        </div>
+        <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200">
+          <p class="text-[10px] font-bold text-amber-800">المتبقي</p>
+          <p id="modalBudRemVal" class="text-xs sm:text-sm font-extrabold text-amber-950 mt-0.5">0 ريال</p>
+        </div>
+      </div>
+
+      <form id="formCapitalBudget" class="space-y-3 shrink-0">
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1">إضافة مبلغ (ريال) *</label>
+            <input type="number" id="inputMonthlyBudget" required min="1" step="0.5" placeholder="مثال: 1500" class="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1">التاريخ *</label>
+            <input type="hidden" id="inputMonthlyBudgetDate" data-date-required="1" /><button type="button" class="date-trigger-btn" data-date-for="inputMonthlyBudgetDate"><span class="date-trigger-label text-gray-500">اختر التاريخ</span><svg class="w-4 h-4 text-emerald-700 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg></button>
+          </div>
+        </div>
         <div>
-          <label class="block text-xs font-bold text-gray-700 mb-1">المبلغ المخصص لمصروفات الشهر (ريال)</label>
-          <input type="number" id="inputMonthlyBudget" min="0" step="1" placeholder="مثال: 3500" class="w-full px-3 py-2.5 rounded-xl border border-gray-200 text-sm" />
-          <p class="text-[11px] text-gray-500 mt-1">يظهر في صفحة التقويم لمقارنة مصروف الشهر بالمبلغ المخصص له.</p>
+          <label class="block text-xs font-bold text-gray-700 mb-1">ملاحظة</label>
+          <input type="text" id="inputMonthlyBudgetNote" placeholder="مثال: مخصص الأعلاف، أو دفعة إضافية للشهر" class="w-full px-3 py-2 rounded-xl border border-gray-200 text-sm" />
         </div>
-        <div class="flex justify-end gap-2 pt-2">
-          <button type="button" class="close-modal px-4 py-2.5 rounded-xl border border-gray-200 text-sm font-bold text-gray-600">إلغاء</button>
-          <button type="submit" class="btn-primary px-6 py-2.5 rounded-xl text-sm font-bold">حفظ</button>
-        </div>
+        <button type="submit" class="w-full btn-primary py-2.5 px-5 rounded-xl text-sm font-extrabold">+ إضافة المبلغ للمخصص الشهري</button>
       </form>
+
+      <!-- سجل مختصر قابل للضغط لفتح الصفحة الكاملة -->
+      <div class="border-t border-gray-100 pt-3 flex-1 overflow-y-auto space-y-2 min-h-[110px]">
+        <div class="flex items-center justify-between">
+          <h4 class="text-xs font-extrabold text-gray-800">سجل المخصص الشهري</h4>
+          <button type="button" id="btnModalOpenFullBudgetLogs" class="text-xs font-extrabold text-emerald-700 hover:underline">عرض السجل الكامل &lsaquo;</button>
+        </div>
+        <div id="modalBudgetMiniLog" class="space-y-1.5 text-xs"></div>
+      </div>
     </div>
   </div>
 
@@ -1648,7 +1731,7 @@
           <div>
             <div class="flex items-center gap-2">
               <h3 class="text-base sm:text-lg font-extrabold text-gray-900">تم تحديث التطبيق</h3>
-              <span id="whatsNewVersionBadge" class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-700 text-white">V4.1</span>
+              <span id="whatsNewVersionBadge" class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-700 text-white">V4.2</span>
             </div>
             <p class="text-xs text-gray-500">أبرز التحديثات والتحسينات الجديدة</p>
           </div>
@@ -1837,7 +1920,7 @@
       <!-- قسم التحديثات والتحسينات -->
       <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 flex items-center justify-between gap-3">
         <div>
-          <h4 class="text-sm font-extrabold text-amber-950">التحديثات والتحسينات (V4.1)</h4>
+          <h4 class="text-sm font-extrabold text-amber-950">التحديثات والتحسينات (V4.2)</h4>
           <p class="text-xs text-amber-800 mt-0.5">استعرض ما تم تحديثه وإضافته في آخر إصدار</p>
         </div>
         <button type="button" id="btnOpenWhatsNewFromSettings" class="px-3.5 py-2 rounded-xl bg-white hover:bg-amber-100 text-amber-950 border border-amber-300 text-xs font-extrabold shrink-0 transition">عرض التحديثات</button>
@@ -2120,6 +2203,7 @@
       expenses: [],
       capitalAmount: 0,
       monthlyBudget: 0,
+      monthlyBudgetLogs: [],
       customFeeds: [],
       customBreeds: [],
       customMedicines: [],
@@ -2148,6 +2232,7 @@
             expenses: Array.isArray(parsed.expenses) ? parsed.expenses : [],
             capitalAmount: Number(parsed.capitalAmount || 0),
             monthlyBudget: Number(parsed.monthlyBudget || 0),
+            monthlyBudgetLogs: Array.isArray(parsed.monthlyBudgetLogs) ? parsed.monthlyBudgetLogs : [],
             customFeeds: Array.isArray(parsed.customFeeds) ? parsed.customFeeds : [],
             customBreeds: Array.isArray(parsed.customBreeds) ? parsed.customBreeds : [],
             customMedicines: Array.isArray(parsed.customMedicines) ? parsed.customMedicines : [],
@@ -2246,6 +2331,7 @@
         expenses: state.expenses || [],
         capitalAmount: Number(state.capitalAmount || 0),
         monthlyBudget: Number(state.monthlyBudget || 0),
+        monthlyBudgetLogs: state.monthlyBudgetLogs || [],
         customFeeds: state.customFeeds || [],
         customBreeds: state.customBreeds || [],
         customMedicines: state.customMedicines || [],
@@ -2310,6 +2396,7 @@
         expenses: Array.isArray(remote.expenses) ? remote.expenses : [],
         capitalAmount: Number(remote.capitalAmount || 0),
         monthlyBudget: Number(remote.monthlyBudget || 0),
+        monthlyBudgetLogs: Array.isArray(remote.monthlyBudgetLogs) ? remote.monthlyBudgetLogs : [],
         customFeeds: Array.isArray(remote.customFeeds) ? remote.customFeeds : [],
         customBreeds: Array.isArray(remote.customBreeds) ? remote.customBreeds : [],
         customMedicines: Array.isArray(remote.customMedicines) ? remote.customMedicines : [],
@@ -2465,6 +2552,10 @@
       }
       if (tabName === 'budget') {
         renderBudget();
+      renderBudgetLogsPage();
+      }
+      if (tabName === 'budget-logs') {
+        renderBudgetLogsPage();
       }
     }
 
@@ -3083,7 +3174,7 @@
       if (mSpendEl) mSpendEl.textContent = `${fmtCal(monthTotalSpend)} ريال`;
       const mBudgetEl = document.getElementById('mainCalMonthBudgetAlloc');
       const mRemEl = document.getElementById('mainCalMonthBudgetRem');
-      const mAlloc = parseFloat(state.monthlyBudget) || 0;
+      const mAlloc = getEffectiveMonthlyBudget();
       if (mBudgetEl && mRemEl) {
         if (mAlloc > 0) {
           mBudgetEl.textContent = `${fmtCal(mAlloc)} ريال`;
@@ -3184,7 +3275,7 @@
       if (elSalBadge) elSalBadge.textContent = `${fmt(cSalaries)} ريال`;
       if (elSalesBadge) elSalesBadge.textContent = `${fmt(totalSales)} ريال`;
 
-      const mBud = parseFloat(state.monthlyBudget) || 0;
+      const mBud = getEffectiveMonthlyBudget();
       const nowB = new Date();
       const ymB = `${nowB.getFullYear()}-${String(nowB.getMonth() + 1).padStart(2, '0')}`;
       const sumMonthBy = (arr, dateField) => (arr || []).filter(x => String(x[dateField] || '').startsWith(ymB)).reduce((a, x) => a + (parseFloat(x.cost) || 0), 0);
@@ -3364,20 +3455,138 @@
       });
     });
 
+    function getCurrentMonthYM() {
+      const n = new Date();
+      return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, '0')}`;
+    }
+
+    function getThisMonthSpendTotal() {
+      const ym = getCurrentMonthYM();
+      const sumM = (arr, f) => (arr || []).filter(x => String(x[f] || '').startsWith(ym)).reduce((a, x) => a + (parseFloat(x.cost) || 0), 0);
+      return sumM(state.feed, 'date') + sumM(state.water, 'date') + sumM(state.health, 'date') + sumM(state.salaries || [], 'date') + sumM(state.expenses || [], 'date') + sumM(state.breeding, 'dueDate') + sumM(state.weights, 'date');
+    }
+
+    function getEffectiveMonthlyBudget() {
+      const logs = state.monthlyBudgetLogs || [];
+      if (logs.length > 0) {
+        const ym = getCurrentMonthYM();
+        const curLogs = logs.filter(l => String(l.date || '').startsWith(ym));
+        return curLogs.reduce((sum, l) => sum + (parseFloat(l.amount) || 0), 0);
+      }
+      return parseFloat(state.monthlyBudget) || 0;
+    }
+
+    function renderBudgetModalMiniLog() {
+      const fmtM = (n) => Number(n || 0).toLocaleString('en-US', { maximumFractionDigits: 2 });
+      const alloc = getEffectiveMonthlyBudget();
+      const spend = getThisMonthSpendTotal();
+      const rem = alloc - spend;
+      const elA = document.getElementById('modalBudAllocVal');
+      const elS = document.getElementById('modalBudSpendVal');
+      const elR = document.getElementById('modalBudRemVal');
+      if (elA) elA.textContent = `${fmtM(alloc)} ريال`;
+      if (elS) elS.textContent = `${fmtM(spend)} ريال`;
+      if (elR) elR.textContent = alloc > 0 ? (rem >= 0 ? `${fmtM(rem)} ريال` : `-${fmtM(Math.abs(rem))} ريال`) : '0 ريال';
+
+      const miniBox = document.getElementById('modalBudgetMiniLog');
+      if (!miniBox) return;
+      const logs = (state.monthlyBudgetLogs || []).slice().sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+      if (logs.length === 0) {
+        miniBox.innerHTML = '<p class="text-center text-gray-400 py-3">لا توجد مبالغ مضافة في السجل بعد.</p>';
+        return;
+      }
+      miniBox.innerHTML = logs.slice(0, 5).map(l => `
+        <div class="p-2.5 rounded-xl bg-gray-50 border border-gray-200 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <p class="font-extrabold text-emerald-900">+${fmtM(l.amount)} ريال <span class="font-normal text-gray-500">(${escapeHtml(formatArabicDate(l.date))})</span></p>
+            ${l.note ? `<p class="text-[11px] text-gray-600 truncate">${escapeHtml(l.note)}</p>` : ''}
+          </div>
+          <button type="button" data-delete-budget-log="${escapeHtml(l.id)}" class="text-[11px] font-bold text-red-600 hover:underline shrink-0">حذف</button>
+        </div>
+      `).join('');
+    }
+
+    function renderBudgetLogsPage() {
+      const fmtL = (n) => Number(n || 0).toLocaleString('en-US', { maximumFractionDigits: 2 });
+      const alloc = getEffectiveMonthlyBudget();
+      const spend = getThisMonthSpendTotal();
+      const rem = alloc - spend;
+      const elA = document.getElementById('logsPageAllocTotal');
+      const elS = document.getElementById('logsPageMonthSpend');
+      const elR = document.getElementById('logsPageMonthRem');
+      if (elA) elA.textContent = `${fmtL(alloc)} ريال`;
+      if (elS) elS.textContent = `${fmtL(spend)} ريال`;
+      if (elR) {
+        elR.textContent = alloc > 0 ? (rem >= 0 ? `${fmtL(rem)} ريال` : `-${fmtL(Math.abs(rem))} ريال`) : '0 ريال';
+      }
+
+      const tbody = document.getElementById('budgetLogsFullTableBody');
+      if (!tbody) return;
+      const logs = (state.monthlyBudgetLogs || []).slice().sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+      if (logs.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="4" class="p-6 text-center text-gray-400">لا توجد سجلات مبالغ مخصصة للشهر حتى الآن.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = logs.map(l => `
+        <tr class="hover:bg-gray-50">
+          <td class="px-4 py-3"><span class="date-badge">${escapeHtml(formatArabicDate(l.date))}</span></td>
+          <td class="px-4 py-3 font-extrabold text-emerald-700">+${fmtL(l.amount)} ريال</td>
+          <td class="px-4 py-3 text-gray-700">${escapeHtml(l.note || '—')}</td>
+          <td class="px-4 py-3 text-center">
+            <button type="button" data-delete-budget-log="${escapeHtml(l.id)}" class="text-xs font-bold text-red-600 hover:underline">حذف</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
     function openCapitalBudgetModal() {
-      document.getElementById('inputMonthlyBudget').value = state.monthlyBudget > 0 ? state.monthlyBudget : '';
+      document.getElementById('inputMonthlyBudget').value = '';
+      document.getElementById('inputMonthlyBudgetNote').value = '';
+      setDateValue('inputMonthlyBudgetDate', todayISO());
+      renderBudgetModalMiniLog();
       openModal('modalCapitalBudget');
     }
+
     document.getElementById('btnOpenCapitalModal').addEventListener('click', openCapitalBudgetModal);
     document.getElementById('btnQuickEditCapital').addEventListener('click', openCapitalBudgetModal);
+    document.getElementById('btnCardMonthlyAlloc').addEventListener('click', openCapitalBudgetModal);
     document.getElementById('btnCalOpenBudgetSetup').addEventListener('click', openCapitalBudgetModal);
+    document.getElementById('btnLogsPageAddAmount').addEventListener('click', openCapitalBudgetModal);
+    document.getElementById('btnOpenBudgetLogsPage').addEventListener('click', () => {
+      renderBudgetLogsPage();
+      switchTab('budget-logs');
+    });
+    document.getElementById('btnModalOpenFullBudgetLogs').addEventListener('click', () => {
+      closeAllModals();
+      renderBudgetLogsPage();
+      switchTab('budget-logs');
+    });
+    document.getElementById('btnBackToBudgetFromLogs').addEventListener('click', () => switchTab('budget'));
+
     document.getElementById('formCapitalBudget').addEventListener('submit', (e) => {
       e.preventDefault();
-      state.monthlyBudget = parseFloat(document.getElementById('inputMonthlyBudget').value) || 0;
+      if (!Array.isArray(state.monthlyBudgetLogs)) state.monthlyBudgetLogs = [];
+      const amount = parseFloat(document.getElementById('inputMonthlyBudget').value) || 0;
+      if (amount <= 0) {
+        showToast('يرجى إدخال مبلغ صحيح.');
+        return;
+      }
+      const date = document.getElementById('inputMonthlyBudgetDate').value || todayISO();
+      const note = document.getElementById('inputMonthlyBudgetNote').value.trim();
+      state.monthlyBudgetLogs.unshift({
+        id: 'bl_' + Date.now(),
+        amount,
+        date,
+        note
+      });
+      state.monthlyBudget = getEffectiveMonthlyBudget();
       saveState();
       renderAll();
-      closeAllModals();
-      showToast('تم حفظ المبلغ المخصص للشهر.');
+      renderBudgetModalMiniLog();
+      renderBudgetLogsPage();
+      document.getElementById('inputMonthlyBudget').value = '';
+      document.getElementById('inputMonthlyBudgetNote').value = '';
+      showToast('تمت إضافة المبلغ للمخصص الشهري.');
     });
 
     document.getElementById('btnHeaderBudget').addEventListener('click', () => switchTab('budget'));
@@ -5078,6 +5287,18 @@
         return;
       }
 
+      const delBudgetLog = e.target.getAttribute('data-delete-budget-log');
+      if (delBudgetLog) {
+        state.monthlyBudgetLogs = (state.monthlyBudgetLogs || []).filter(x => x.id !== delBudgetLog);
+        state.monthlyBudget = getEffectiveMonthlyBudget();
+        saveState();
+        renderAll();
+        renderBudgetModalMiniLog();
+        renderBudgetLogsPage();
+        showToast('تم حذف السجل من المخصص الشهري.');
+        return;
+      }
+
       const delSalary = e.target.getAttribute('data-delete-salary');
       if (delSalary) {
         state.salaries = (state.salaries || []).filter(x => x.id !== delSalary);
@@ -5480,6 +5701,7 @@
             expenses: Array.isArray(parsed.expenses) ? parsed.expenses : [],
             capitalAmount: Number(parsed.capitalAmount || 0),
             monthlyBudget: Number(parsed.monthlyBudget || 0),
+            monthlyBudgetLogs: Array.isArray(parsed.monthlyBudgetLogs) ? parsed.monthlyBudgetLogs : [],
               customFeeds: Array.isArray(parsed.customFeeds) ? parsed.customFeeds : [],
               customBreeds: Array.isArray(parsed.customBreeds) ? parsed.customBreeds : [],
               customMedicines: Array.isArray(parsed.customMedicines) ? parsed.customMedicines : [],
@@ -6231,14 +6453,13 @@ ${buildMaghnamAiContext()}`;
       }
     });
 
-    const APP_VERSION = 'V4.1';
+    const APP_VERSION = 'V4.2';
     const SEEN_VERSION_KEY = 'maghnam_seen_version_v1';
     const WHATS_NEW_ITEMS = [
-      'إضافة نافذة التحديثات والتحسينات عند فتح التطبيق لأول مرة بعد كل تحديث، مع قسم خاص لها في الإعدادات.',
-      'حساب المتبقي للشهر تلقائياً في صفحة الميزانية والمصروفات بخصم مصروف الشهر من المبلغ المخصص.',
-      'توحيد جميع الأرقام في التطبيق بالأرقام الإنجليزية (0-9).',
-      'السماح بتكرار أرقام الحلال عند اختلاف لون علامة الأذن، مع عرض تفاصيل المواليد والأبوين عند الضغط على البطاقة.',
-      'إضافة خيار تعديل قيمة الرأس فردياً أو جماعياً، مع سجل المصروفات العامة ورواتب العمال والإيرادات في الميزانية.'
+      'تطوير خانة المخصص للمصروف الشهري: إمكانية إضافة مبالغ متكررة مع كتابة ملاحظة وتاريخ لكل دفعة.',
+      'إضافة سجل مختصر للمخصص الشهري داخل النافذة مع زر لفتح صفحة كاملة تعرض السجل بالكامل والمبالغ والملاحظات.',
+      'ربط المبلغ المخصص للشهر والمصروف الشهري والمتبقي تلقائياً بين الميزانية والتقويم.',
+      'عرض نافذة التحديثات والتحسينات تلقائياً مرة واحدة لكل إصدار جديد مع إمكانية مراجعتها من الإعدادات.'
     ];
 
     function renderWhatsNewModal() {
